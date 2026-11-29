@@ -13,12 +13,12 @@ against llama.cpp and Strata, with the build and the date beside every number (s
 It is developed every day by its author as their own primary AI platform. The test counts in this file are
 those of the current version; every benchmark carries its own date and version.
 
-**Current version: `d484004`, 11/27/2026.** The USB image, the source, this page, the wiki and the site describe this version. This page, the wiki and
-[lexipanel.com](https://lexipanel.com/) share the benchmark results of this version, measured November 27–28, 2026.
+**Current version: `45f8ce5`, 11/29/2026.** The USB image, this page, the wiki and the site describe this version. This page, the wiki and
+[lexipanel.com](https://lexipanel.com/) share the same benchmark results: a short list measured on this version on November 29, 2026, and the full release list, measured on version `d484004` on November 27–28, 2026 and labeled as such.
 
-**Download:** the development USB image `d484004` is on the download page at
+**Download:** the development USB image `45f8ce5` is on the download page at
 [lexipanel.com/download](https://lexipanel.com/download/) and on Hugging Face at
-[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification, and its LexiKernel is the one that boots a Ryzen desktop (MSI X570, Ryzen 9 5900X). Earlier images are at
+[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification. It is signed with a new development certificate: a PC that enrolled the certificate of an earlier LexiSuite stick must enroll the new one once before this image starts with Secure Boot on (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
 [github.com/W61k3r/LexiSuite-Releases/releases](https://github.com/W61k3r/LexiSuite-Releases/releases); the user
 guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and
 open the address shown on the screen.
@@ -86,7 +86,7 @@ What you get, concretely:
 - **Not only its own engine.** The Panel also runs and manages llama.cpp, vLLM, Camelid, audio.cpp,
   stable-diffusion.cpp and ComfyUI, sets up Hermes agents and Open WebUI against them, and attaches to Ollama, LM Studio
   and any OpenAI-compatible server ([details](#it-also-runs-the-engines-and-front-ends-you-already-use)).
-- **Security that is tested, not asserted:** about 3,800 tests (counted on `3a376f8`; 17,806 tests in all on `d484004`) exist to prove that something is refused.
+- **Security that is tested, not asserted:** about 3,800 tests (counted on `3a376f8`; 17,831 tests in all on `45f8ce5`) exist to prove that something is refused.
 
 ---
 
@@ -136,7 +136,24 @@ Comparisons in one line each:
 
 ## The numbers
 
-The current version is `d484004` (11/27/2026). Everything in this section was measured on this version: the release
+The current version is `45f8ce5` (11/29/2026). This first table was measured on this version on November 29, 2026: LexiEngine only, one run each, Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host kernel Linux 7.3, the engine compiled with Rust 1.100.1. It covers what changed in this version; the right column is the same run on version `d484004`. At 4,096 and 16,384 tokens the 4-bit Inkling figures of this run are a few percent under those of `d484004`; both are single runs on a box that drifts about 3% between runs, and the cause was not separated from that drift. The 8-bit Inkling runs, the 4-bit run at 261,632 tokens and the Flash-Next runs at 64k and 128k shared the machine with a large file upload, which can only have lowered them. Drafted output was identical to plain output in every Inkling run.
+
+| What (version `45f8ce5`, November 29, 2026) | `45f8ce5` | `d484004` (November 27–28) |
+|---|---:|---:|
+| Inkling-2-Mini, 4-bit K/V cache: prompt processing at 16,384 tokens | 2,177.6 tok/s | 2,244 tok/s |
+| Same, generation after it (with the model's draft head) | 61.2 tok/s (132.6) | 64.6 tok/s (131.1) |
+| Same, prompt processing at 261,632 tokens | 1,152.7 tok/s | 1,157 tok/s |
+| Same, generation after it (with the draft head) | 50.0 tok/s (68.1) | 48.7 tok/s (63.2) |
+| Inkling-2-Mini, 8-bit K/V cache (new): 16,384-token prompt, then generation (with the draft head) | 2,155.7 tok/s, 61.0 tok/s (131.6) | not available |
+| Same, 261,632-token prompt, then generation | 1,140.4 tok/s, 43.4 tok/s | not available |
+| Qwen3.8 Flash-Next (94 GB) at a 262,144-token context, 4-bit K/V cache, through the server: generation after a 16k prompt | 7.64 tok/s | 5.31 tok/s |
+| Same, generation after a 64k prompt | 12.49 tok/s | 9.43 tok/s |
+| Same, generation after a 128k prompt | 9.56 tok/s | 6.58 tok/s |
+| Same, time to first token at 16k / 64k / 128k | 36.4 / 145.3 / 295.8 s | 37.4 / 143.6 / 295.7 s |
+
+### Measured on version `d484004` (November 27–28, 2026), against llama.cpp and Strata
+
+The comparison with other engines was not repeated on `45f8ce5`. Everything in the table below was measured on version `d484004` (11/27/2026): the release
 list on November 28, 2026 against **llama.cpp b12823** and, on Qwen3.8 Flash-Next, **Strata 0.2.23**, and Inkling-2-Mini on November 27–28, 2026
 against llama.cpp b12722 and Strata 0.2.23. Each engine ran the same model files with the same settings on the same
 card the same night. Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host kernel Linux 7.3, one slot, nothing else running, one run each. The LexiEngine binary for the release list was compiled with Rust 1.100.0-beta.7; the image carries the same source compiled with Rust 1.100.1. llama.cpp b12823 (published November 27, 2026) was the most recent llama.cpp release when the run started on November 28; it ran as the official Vulkan build on the RX 7900 XTX and the official CUDA 12.8 build on the RTX 2060. A short check on the 27B before the run put it level with b12722 on this card (2,048-token prompt 892.5 against 889.9 tok/s, generation 38.52 against 37.72 tok/s). Strata 0.2.23 (published November 27, 2026) was the most recent Strata release when the run started; for Qwen3.8 Flash-Next it runs its general engine, and the build it installs on Linux for the RX 7900 is engine 0.1.69, which the 0.2.23 release takes from 0.2.22 (the 0.2.23 release itself carries no Linux engine of that kind for this card).
@@ -165,8 +182,8 @@ card the same night. Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host ker
 | Nemotron 3.5 Bolt 74B-A9B Q4, repeated requests (code / story) | **20.31 / 20.98** | 16.04 / 15.77 |
 | Same, first requests after loading (code / story / t1 / t2); LexiEngine started from a file not yet in memory | 2.36 / 4.51 / 5.47 / 12.86 | **9.71 / 15.83 / 15.91 / 15.98** |
 | Largest context the engine accepts | 1,048,576 tokens | |
-| Rust source | 2,061,526 lines in 4,528 files, 351 crates (version `d484004`) | |
-| Tests | 17,806 test functions (version `d484004`); about 3,800 are named for a refusal or rejection (counted on `3a376f8`) | |
+| Rust source | 2,063,987 lines in 4,534 files, 352 crates (version `45f8ce5`) | |
+| Tests | 17,831 test functions (version `45f8ce5`); about 3,800 are named for a refusal or rejection (counted on `3a376f8`) | |
 | Panel | 1,165 registered features, 59 guided tasks | |
 | GPU kernels | 188 shader and CUDA kernel sources written for this engine | |
 
@@ -689,6 +706,67 @@ else running, November 21, 2026, on version `e2184ab`. Each value is one run; ge
   once; the engine has no fixed memory budget and sizes itself from the card.
 
 ---
+
+## New in version `45f8ce5` (11/29/2026)
+
+**One day of work, 16 changes. The stick can now install LexiOS to an internal disk, Inkling 2 stores its cache at 4, 5, 6 or 8 bits, and Qwen3.8 Flash-Next generates faster.**
+
+**Read this first if you used an earlier stick with Secure Boot on:** this image is signed with a new development certificate (the earlier one expires on December 5, 2026). A PC that enrolled the earlier certificate refuses this image until the new certificate is added to its firmware's `db` once, the same way as the first time. Take the certificate from [lexipanel.com/download/LexiSuite-Development-SecureBoot.der](https://lexipanel.com/download/LexiSuite-Development-SecureBoot.der) or from `EFI/LEXIOS/OWNER.DER` on the stick; its SHA-256 is `292771943AD940C7F02F9DB8D69C47BFE6F88F8B6C42E7BCD38E6EDF4D483D8C`. **Known fault in this image:** the Panel's Secure Boot page still compares against the earlier certificate, so its **Download development certificate** button refuses the new file. The fix is written and comes with the next image.
+
+### Install to an internal disk (8 changes)
+
+- **The image carries the installer.** Boot the stick, open **Storage**, pick an internal disk, read the plan, type the disk's serial, install. The image grew from 381 MB to 960 MB for it.
+- **Own code does the disk work:** partition table, FAT32 and ext3 formatting, mounting and signature checks are LexiOS code. No outside disk tool is on the image.
+- **The installed system keeps its data on the disk,** uses the whole disk for it, and carries GPU firmware in its boot files.
+- **Refusals:** the stick itself, USB and removable disks, disks under 8 GiB, a disk whose partition table is damaged. Only the root account can install.
+- Tested in a virtual machine on this image: install through the Panel, power off, start from the installed disk alone, data kept, second start. Not yet tested on a physical machine. An installed disk starts LexiOS on Linux only and has no updater configuration yet.
+
+### LexiEngine (2 changes)
+
+- **Inkling 2: cache precision of 4, 5, 6 or 8 bits.** 8-bit rows fit a 262,144-token context on a 24 GB card. Against the vendor's reference, 8-bit rows agree on the top token 99.41% of the time (4-bit: 98.63%). 5- and 6-bit rows pass their device tests; their accuracy and speed are not measured yet.
+- **Qwen3.8 Flash-Next generates 1.3x to 1.45x faster** through the server after 16k, 64k and 128k prompts, with identical output: expert weights reach the card on eight threads while the drive is still reading. Time to the first token is unchanged.
+- Generation on Inkling 2 at a 262,144-token context is a few percent faster, with identical output. Reading a long prompt is not faster in this version on either model.
+
+### The Panel (3 changes)
+
+- **New instance** asks for the context size, the cache precision and whether to start the instance at once, and says which precisions Inkling 2 stores.
+- **Installers & USB** rewritten in plain words.
+- **Storage** shows the install card on a booted stick.
+
+### Speed on this version
+
+One Radeon RX 7900 XTX, one run each, November 29, 2026, version `45f8ce5`. The column on the right is version `d484004` (November 27–28).
+
+| | `45f8ce5` | `d484004` |
+|---|---:|---:|
+| Inkling-2-Mini, 4-bit cache: reads a 16,384-token prompt | 2,177.6 tok/s | 2,244 tok/s |
+| Same, generates after it (with the draft head) | 61.2 tok/s (132.6) | 64.6 tok/s (131.1) |
+| Same, reads a 261,632-token prompt | 1,152.7 tok/s | 1,157 tok/s |
+| Same, generates after it (with the draft head) | 50.0 tok/s (68.1) | 48.7 tok/s (63.2) |
+| Inkling-2-Mini, 8-bit cache: reads a 16,384-token prompt, then generates (with the draft head) | 2,155.7 tok/s, 61.0 tok/s (131.6) | not available |
+| Same, a 261,632-token prompt | 1,140.4 tok/s, 43.4 tok/s | not available |
+| Qwen3.8 Flash-Next, 262,144-token context: generates after a 16k prompt | 7.64 tok/s | 5.31 tok/s |
+| Same, after a 64k prompt | 12.49 tok/s | 9.43 tok/s |
+| Same, after a 128k prompt | 9.56 tok/s | 6.58 tok/s |
+| Same, time to the first token at 16k / 64k / 128k | 36.4 / 145.3 / 295.8 s | 37.4 / 143.6 / 295.7 s |
+
+At 4,096 and 16,384 tokens the 4-bit Inkling figures of this run are a few percent under those of `d484004`; both are single runs on a box that drifts about 3% between runs, and the cause was not separated from that drift. The 8-bit Inkling runs, the 4-bit run at 261,632 tokens and the Flash-Next runs at 64k and 128k shared the machine with a large file upload, which can only have lowered them. Drafted output was identical to plain output in every Inkling run. The comparison with llama.cpp and Strata was not repeated on this version: those tables are of version `d484004` and are labeled so.
+
+### Next
+
+- A boot and an install of this version on a physical machine.
+- Faster reading of long prompts on Flash-Next and Inkling 2 (the work is written, not yet measured).
+- The full release benchmark list on the next version, three runs each.
+- The Windows installer run on Windows; a macOS installer.
+
+### Tested and download
+
+Every test in the tree ran on this version: 17,952 tests, none failed. Both images passed nine boot checks in a virtual machine, and the plain image passed the 18-step install to a disk.
+
+- `LexiSuite-45f8ce5-secureboot-dev.img.xz`, 960 MB, SHA-256 `431eaf991755d2b465d8a1243f305265ece48977663d3cf1ee4482f64f21abcc`: [download page](https://lexipanel.com/download/)
+- `LexiSuite-45f8ce5-inkling-secureboot-dev.img.xz`, 18.7 GB, SHA-256 `9628f009ba0290d50439a3582c9800a74def32edde11163d7f5e8e0d0d0149c4`: [Hugging Face](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA)
+
+Every change, one line each: [all 16](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-45f8ce5).
 
 ## New in version `d484004` (11/27/2026)
 
@@ -1277,11 +1355,12 @@ vision, speech, image generation and native quantization tools.
 
 ### Install from the USB stick
 
-Write the image to a stick ([lexipanel.com/download](https://lexipanel.com/download/)), then either boot the stick
-(LexiOS starts the Panel; open the address shown on the screen) or install the Panel and engine on a computer that
-keeps its own operating system, from the stick's `LEXISUITE` volume:
+Write the image to a stick ([lexipanel.com/download](https://lexipanel.com/download/)), then boot the stick
+(LexiOS starts the Panel; open the address shown on the screen). From the booted stick, the Panel's Storage tab can
+install LexiOS to an internal disk ([Install to disk](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-To-Disk); new in `45f8ce5`, tested in a virtual machine only).
+Or install the Panel and engine on a computer that keeps its own operating system, from the stick's `LEXISUITE` volume:
 
-| System | On image `d484004` | Guide |
+| System | On image `45f8ce5` | Guide |
 |---|---|---|
 | Linux (x86_64, systemd) | `linux/lexisuite-install` (install for one user or all users, run from the stick, upgrade, roll back, uninstall, check) and the stick writer `linux/lexisuite-flash` | [Install on Linux](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Linux) |
 | Windows 10 / 11 (x64) | `windows/LexiSuite-Setup.exe`, the stick writer `windows/lexisuite-flash.exe`, and the Panel and engine in `suite/windows-x86_64/`; built and its tests run on the build machine, untested on a Windows PC so far | [Install on Windows](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Windows) |
@@ -1363,7 +1442,7 @@ closed, and the test suite spends as much effort on what must be refused as on w
 **By the numbers (this source):**
 - 325 of 404 crate roots forbid `unsafe` outright and 10 more deny it; `unsafe` is confined to 185 of 4,528 Rust files
   (drivers, the kernel's hardware paths, the VM host's system-call wrapper and FFI boundaries).
-- 17,806 test functions (version `d484004`), of which about 3,800 are named for refusal, tamper, malformed-input, bounds or forgery cases.
+- 17,831 test functions (version `45f8ce5`), of which about 3,800 are named for refusal, tamper, malformed-input, bounds or forgery cases.
 
 **Boot and kernel**
 - Secure Boot chain signed with the LexiSuite development certificate; tampered kernels and rollback files are
@@ -1419,34 +1498,36 @@ closed, and the test suite spends as much effort on what must be refused as on w
 
 ### Last test runs
 
-This is version `d484004`, 11/27/2026; its gate with Rust 1.100.1: LexiEngine workspace 4,479 passed, 0 failed; server 615 passed, 0 failed; LexiKernel 938 passed, 0 failed; LexiOS 381 passed, 0 failed; the Panel gate 2,663 passed, 0 failed. Every test in the tree was also run on this version: LexiOS with LexiKernel 7,624 passed, LexiEngine 5,956 passed, Panel 4,352 passed plus its two large-disk tests in the gate, 0 failed. The table below is the run of version `d484004`, 11/27/2026, except where a row names another date.
+This is version `45f8ce5`, 11/29/2026; its gate with Rust 1.100.1 (run 11/28): LexiEngine workspace 4,486 passed, 0 failed; server 620 passed, 0 failed; LexiKernel 938 passed, 0 failed; LexiOS 386 passed, 0 failed; the Panel gate 2,664 passed, 0 failed. Every test in the tree was also run on this version: LexiOS with LexiKernel 7,634 passed, LexiEngine 5,965 passed, Panel 4,353 passed plus its two large-disk tests in the gate, 0 failed. The table below is the run of version `45f8ce5`, 11/28/2026, except where a row names another date.
 
 | Check | Result |
 |---|---|
-| Gate: LexiEngine workspace tests, including the VM host crates (Rust 1.100.1) | 4,479 passed, 0 failed |
-| Gate: LexiEngine server tests, CUDA and Vulkan; the Vulkan tests on the RX 7900 XTX | 615 passed, 0 failed |
+| Gate: LexiEngine workspace tests, including the VM host crates (Rust 1.100.1) | 4,486 passed, 0 failed |
+| Gate: LexiEngine server tests, CUDA and Vulkan; the Vulkan tests on the RX 7900 XTX | 620 passed, 0 failed |
 | Gate: LexiKernel suites | 938 passed, 0 failed |
-| Gate: LexiOS appliance, storage, setup and network packages | 381 passed, 0 failed |
-| Gate: Panel library, support crates and integration targets | 2,663 passed, 0 failed |
-| Gate: the two Panel tests that build 21 GB of files, in their own step | both pass |
-| Every test in the tree: LexiOS with LexiKernel | 7,624 passed, 0 failed |
-| Every test in the tree: LexiEngine (device tests on the RX 7900 XTX) | 5,956 passed, 0 failed |
-| Every test in the tree: Panel | 4,352 passed, 0 failed |
-| LexiKernel with every many-CPU switch on, booted in a virtual machine at 2, 4 and 8 CPUs, 8 clients on the Panel for 40 s each | 0 faults, 0 panics, 0 failed requests |
+| Gate: LexiOS appliance, storage, setup and network packages | 386 passed, 0 failed |
+| Gate: Panel library, support crates and integration targets | 2,664 passed, 0 failed |
+| Gate: the two Panel tests that build 21 GB of files, in their own step | both pass (one of them failed in the parallel step under load and passed in its own step, as on earlier versions) |
+| Every test in the tree: LexiOS with LexiKernel | 7,634 passed, 0 failed |
+| Every test in the tree: LexiEngine (device tests on the RX 7900 XTX) | 5,965 passed, 0 failed |
+| Every test in the tree: Panel | 4,353 passed, 0 failed |
+| Install to an internal disk in a virtual machine, on this image: install through the Panel, power off, start from the installed disk alone, data kept, second start (11/29) | 18 steps passed |
+| Nine Secure Boot starts and refusals of the image in a virtual machine, plain image and the image with Inkling-2-Mini inside (11/29) | all passed |
+| LexiKernel with every many-CPU switch on, booted in a virtual machine at 2, 4 and 8 CPUs, 8 clients on the Panel for 40 s each (11/27, `d484004`; the kernel is unchanged in `45f8ce5`) | 0 faults, 0 panics, 0 failed requests |
 | CUDA kernel suite on the RTX 2060, kernels compared on the card (11/17, `00e4654`) | 185 passed, 0 failed |
 | Compile check for Apple silicon, engine and Panel workspaces (no linking, nothing run; 11/12, `3db31f8`) | passed, 0 errors |
 | Windows programs on the image: installer, stick writer, Panel, engine (built and linked for 64-bit Windows, not yet run on Windows; 11/27, `d484004`) | built, 0 errors |
 
-The engine's Vulkan tests run on the GPU: in the gate and the full run of `d484004` they ran on the RX 7900 XTX. The device tests for
+The engine's Vulkan tests run on the GPU: in the gate and the full run of `45f8ce5` they ran on the RX 7900 XTX. The device tests for
 Qwen3.8 Flash-Next need the 94 GB model file and are not part of this run; they were run on the card separately on
-11/27/2026, on this version's engine source (whole-token comparison against the CPU reference, prompt chunks against token-by-token processing at 600
+11/28/2026, on this version's Flash-Next source (whole-token comparison against the CPU reference, prompt chunks against token-by-token processing at 600
 and 2,400 tokens, prompt reuse through the server). The two Panel tests that build 21 GB of files
 (`m11_build_thread_fields_and_quantizer_arguments`, `live_routes_in_isolated_home`) run in their own step of the gate
-with that space free; both passed on `d484004` (11/27/2026).
+with that space free; both passed on `45f8ce5` (11/28/2026).
 
 In the full run of `00e4654` and earlier full runs, the update tool's lock tests (`self25_*`, `u24_11_*`) failed
 intermittently when the whole suite ran in parallel and passed on their own. They are not part of the per-version
-gate; in the full run of `d484004` every test passed.
+gate; in the full run of `45f8ce5` every test passed.
 
 ### Proven
 
@@ -1464,6 +1545,8 @@ gate; in the full run of `d484004` every test passed.
   ping, and the USB keyboard works on the local console.
 - One USB image boots LexiOS on Linux 7.4-rc4 and LexiKernel, with Secure Boot on (in a VM), and grows its data
   partition to fill a physical stick on first boot.
+- The booted stick installs LexiOS to an internal disk from the Panel, and the installed disk starts on its own and
+  keeps its data (in a virtual machine, 11/29/2026, `45f8ce5`).
 - Upstream llama.cpp runs on LexiOS on original Rust runtime libraries.
 - TokenGate gate kernels on the RX 7900 XTX (Vulkan) and RTX 2060 (CUDA).
 - The Rust VM host runs guest code on real KVM in its test suite.
@@ -1471,6 +1554,8 @@ gate; in the full run of `d484004` every test passed.
 ### Not yet proven
 
 - Booting the Secure Boot image on a physical Secure Boot PC.
+- Installing to an internal disk on a physical machine (proven in a virtual machine only); an install that is
+  interrupted half way has not been tested.
 - GPU inference on LexiKernel on real hardware: it drives GPUs only through a Linux guest so far. The native RDNA3
   driver starts a physical RX 7900 XTX up to a command buffer that completes with an interrupt (11/11/2026) and the
   Turing driver runs a copy job on a physical RTX 2060 (11/12/2026); neither runs a shader yet. In this version the
@@ -1482,8 +1567,12 @@ gate; in the full run of `d484004` every test passed.
 ### Known gaps
 
 - Native installers: Linux and Windows are on the image (`linux/lexisuite-install`, `linux/lexisuite-flash`,
-  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `d484004`. None has
+  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `45f8ce5`. None has
   been run on a range of real machines yet, and the Windows programs have not yet run on a Windows PC.
+- A system installed to an internal disk has no updater configuration yet (its Update page says so) and starts
+  LexiOS on Linux only: LexiKernel is not installed to the disk.
+- Prompt processing on Qwen3.8 Flash-Next and Inkling-2-Mini is not faster in `45f8ce5` than in `d484004`; the
+  speed work of this version is in generation.
 - LexiKernel runs all of a process's threads on one CPU unless its many-CPU boot switches are set; those are tested
   in virtual machines (2, 4 and 8 CPUs) only, and most system calls still share one machine-wide lock, so CPU
   inference there is far slower than on Linux.
