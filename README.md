@@ -567,7 +567,7 @@ Linux 7.3, one slot, all layers on the card, each value one run, greedy, nothing
 
 - **Weights.** LexiEngine and llama.cpp b12722 read the same file: the experts on the vendor's own 4-bit grid (bit-identical to the published checkpoint), the rest at 8 bits, 17.6 GB of weights, with the model's draft head and image tower inside (llama.cpp uses neither). Strata reads the vendor's checkpoint as published: the experts on the same
   4-bit grid, the rest in BF16.
-- **Caches.** 4-bit key/value caches in LexiEngine and llama.cpp (`-ctk q4_0 -ctv q4_0`). Strata 0.2.23 refuses its 4-bit cache (`--kv k8v4`) on this card, so it runs with its 8-bit cache (`--kv fp8`), the nearest it accepts.
+- **Caches.** 4-bit key/value caches in LexiEngine and llama.cpp (`-ctk q4_0 -ctv q4_0`). Strata 0.2.23 refuses its 4-bit cache (`--kv k8v4`) on this card, so it runs with its 8-bit cache (`--kv fp8`), the nearest it accepts. Strata's Inkling-2-Mini figures come from its own `--bench` mode, which reports rates without showing the generated text, so its Inkling output was not inspected; its Flash-Next output was read and matches at 16k.
 - **How each engine was run.** LexiEngine: a runner built from this version's engine source (the runner was
   compiled with Rust 1.100.0, the image with 1.100.1). llama.cpp: `llama-bench -b 2048 -ub 512`, generation is 64
   tokens after the prompt. Strata: its own `--bench` with its drafter off and on, generation 256 tokens after 4,096 and 16,384, 128 beyond.
