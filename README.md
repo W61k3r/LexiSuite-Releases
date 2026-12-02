@@ -762,7 +762,7 @@ Drafted output was identical to plain output in every Inkling run. Every Inkling
 Every test in the tree ran on this version: 18,502 tests, none failed (engine 6,055, LexiOS with LexiKernel 7,941, Panel 4,506). Gate with Rust 1.100.1: engine 4,569 passed, server 633, LexiKernel 961, LexiOS 415, none failed. Both images passed nine boot checks in a virtual machine, and the plain image passed the 18-step install to a disk.
 
 - `LexiSuite-996260c-secureboot-dev.img.xz`, 962 MB, SHA-256 `84c1049b838db078e1cc9ca80fc6fc0e85c87033e3f3777b0a531b1239eeab38`: [download page](https://lexipanel.com/download/)
-- `LexiSuite-996260c-inkling-secureboot-dev.img.xz`, 18.7 GB, SHA-256 `54b36d02a8242ee29861d71855f82caa624c59a282fa370b1400de2361c4ec96`: [Hugging Face](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) (upload follows; until then that page holds the all-in-one of `2922c5c`)
+- The all-in-one image of this version (Inkling-2-Mini inside) is not published; its [Hugging Face page](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) holds the one of `2922c5c`.
 
 ## New in version `2922c5c` (11/30/2026)
 
