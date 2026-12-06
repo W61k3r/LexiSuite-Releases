@@ -13,12 +13,12 @@ against llama.cpp and Strata, with the build and the date beside every number (s
 It is developed every day by its author as their own primary AI platform. The test counts in this file are
 those of the current version; every benchmark carries its own date and version.
 
-**Current version: `990f5c8`, 12/5/2026.** The USB image and the download below are this version. Its benchmarks are being measured; until they are published, the numbers, test counts and notes further down this page are those of version `996260c` (12/1/2026) and say so where they appear. New in `990f5c8`: Qwen4 picture input on the GPU (Vulkan), matching the processor path token for token on five test pictures; the 21 chat-template, tool-call and tokenizer fixes; exact processor arithmetic by default; the Windows installer with its helper programs and services (built and tested on Linux, not yet run on a Windows PC). This page, the wiki and
-[lexipanel.com](https://lexipanel.com/) share the same benchmark results: a short list measured on version `996260c` on December 1, 2026, and the full release list, measured on version `d484004` on November 27–28, 2026 and labeled as such.
+**Current version: `ad31b74`, 12/6/2026.** The USB image, the download below and the benchmarks under "The numbers" are this version. New in `ad31b74`: Qwen4-35B keeps its full speed however long the server runs (it used to fall to half after about 30 requests), the model's draft head works at a 65,536-token context, and Gemma 4 tool calls in the model's own format are read. Test counts and notes further down this page carry their own version and date. This page, the wiki and
+[lexipanel.com](https://lexipanel.com/) share the same benchmark results: this version's list, measured on `ad31b74` on December 5–6, 2026 against llama.cpp b13023 and Strata 0.2.28, and the full release list, measured on version `d484004` on November 27–28, 2026 and labeled as such.
 
-**Download:** the development USB image `990f5c8` is on the download page at
+**Download:** the development USB image `ad31b74` is on the download page at
 [lexipanel.com/download](https://lexipanel.com/download/) and on Hugging Face at
-[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification (nine boot checks, 12/5/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
+[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification (nine boot checks, 12/6/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
 [github.com/W61k3r/LexiSuite-Releases/releases](https://github.com/W61k3r/LexiSuite-Releases/releases); the user
 guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and
 open the address shown on the screen.
@@ -136,27 +136,72 @@ Comparisons in one line each:
 
 ## The numbers
 
-The current version is `990f5c8` (12/5/2026); its measurements are running. This first table was measured on version `996260c` (12/1/2026): LexiEngine only. It covers what changed in this version. The comparison with llama.cpp and Strata was not repeated on this version.
+The current version is `ad31b74` (December 6, 2026). Everything in this section was measured on it, or on code it shares unchanged with `990f5c8`, as each table says. One Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host kernel Linux 7.3, one request at a time, nothing else running. Each engine read the same model file. **Bold** marks the faster engine in each row.
 
-One Radeon RX 7900 XTX, one run each, December 1, 2026, version `996260c`. The right column is the same run on version `2922c5c` (November 30).
+### Qwen4-35B-A3B against llama.cpp b13023
 
-| | `996260c` | `2922c5c` |
+Qwen4-35B-A3B UD-Q4_K_M at a 65,536-token context, served over the chat API: 256 tokens written after each prompt, temperature 0, thinking off. LexiEngine `ad31b74` on December 6, 2026; llama.cpp b13023 (Vulkan, the newest release that day) on December 5, 2026. The draft head is the one inside the model file. With it on, every drafted token is checked by the full model, so the text is the same, token for token.
+
+| What | LexiEngine | LexiEngine with the draft head | llama.cpp b13023 |
+|---|---:|---:|---:|
+| Writes after a 45-token prompt | 99.5 tok/s | **134.9 tok/s** | 92.5 tok/s |
+| Writes after a 3,659-token prompt | 92.6 tok/s | **120.9 tok/s** | 90.8 tok/s |
+| Writes after a 14,339-token prompt | 91.9 tok/s | **120.3 tok/s** | 89.6 tok/s |
+| Writes after a 57,550-token prompt | 89.8 tok/s | **117.7 tok/s** | 80.8 tok/s |
+| Reads a 3,659-token prompt | 845 tok/s | 869 tok/s | **2,427 tok/s** |
+| Reads a 14,339-token prompt | 1,066 tok/s | 1,080 tok/s | **2,566 tok/s** |
+| Reads a 57,550-token prompt | 1,217 tok/s | 1,028 tok/s | **1,808 tok/s** |
+
+LexiEngine writes faster than llama.cpp at every prompt length, without the draft head and more so with it. llama.cpp reads long prompts faster, 1.5 to 2.9 times; prompt reading on this model is the next piece of engine work. Strata 0.2.28 was not run on this model: its general engine does not read this file.
+
+### MedGemma 2 against llama.cpp b13023
+
+The same test as the Qwen4 table: 65,536-token context, Q4_K_M files we converted from the published weights. LexiEngine `ad31b74` on December 6, 2026; llama.cpp b13023 on December 6, 2026.
+
+| What | LexiEngine | llama.cpp b13023 |
 |---|---:|---:|
-| Inkling-2-Mini, 4-bit cache: reads a 16,384-token prompt | 2,572.3 tok/s | 2,471.4 tok/s |
-| Same, generates after it (with the draft head) | 65.4 tok/s (141.7) | 62.9 tok/s (137.0) |
-| Same, reads a 261,632-token prompt | 1,568.4 tok/s | 1,525.7 tok/s |
-| Same, generates after it (with the draft head) | 52.0 tok/s (67.4) | 50.1 tok/s (64.9) |
-| Inkling-2-Mini, 8-bit cache: reads a 16,384-token prompt, then generates (with the draft head) | 2,538.9 tok/s, 63.6 tok/s (139.9) | 2,436.8 tok/s, 61.0 tok/s (135.2) |
-| Same, a 261,632-token prompt | 1,554.0 tok/s, 45.4 tok/s | 1,483.8 tok/s, 43.7 tok/s |
-| Qwen3.8 Flash-Next, 262,144-token context: generates after a 16k / 64k / 128k prompt | 7.39 / 12.54 / 9.46 tok/s | 6.90 / 12.73 / 9.54 tok/s |
-| Same, time to the first token at 16k / 64k / 128k | 36.5 / 135.2 / 279.0 s | 37.5 / 132.2 / 266.7 s |
-| Same, a 256k prompt (255,999 tokens): time to the first token, prompt rate | 574.2 s, 446 tok/s | 559.6 s, 457 tok/s |
+| MedGemma 2 E4B: writes after a 31-token prompt | **148.8 tok/s** | 130.5 tok/s |
+| Same, after a 3,554-token prompt | **140.9 tok/s** | 125.2 tok/s |
+| Same, after a 13,970-token prompt | **125.1 tok/s** | 118.0 tok/s |
+| Same, after a 56,123-token prompt | 86.4 tok/s | **97.5 tok/s** |
+| MedGemma 2 E4B: reads a 3,554 / 13,970 / 56,123-token prompt | **5,834** / 4,798 / 2,942 tok/s | 5,535 / **5,257** / **3,329** tok/s |
+| MedGemma 2 26B-A4B: writes after a 35 / 3,558 / 13,974 / 56,127-token prompt | 94.3 / 90.6 / 85.9 / 70.1 tok/s | **136.3 / 126.1 / 119.8 / 104.0 tok/s** |
+| MedGemma 2 26B-A4B: reads a 3,558 / 13,974 / 56,127-token prompt | 196 / 193 / 182 tok/s | **2,591 / 2,530 / 1,501 tok/s** |
 
-Drafted output was identical to plain output in every Inkling run. Every Inkling row is 3 to 4% faster than on `2922c5c`; which of this version's engine changes did it was not measured separately. Flash-Next is level within the about 3% this machine drifts between runs, except the first token after the 128k prompt, 4.6% later in this run; neither version was run twice. At 256k the prompt fills the context and the reply ends at its first token, as before.
+On the small E4B model LexiEngine writes faster up to about 14,000 tokens of prompt. On the 26B mixture-of-experts model llama.cpp is clearly ahead: LexiEngine still computes that model's experts one token at a time while it reads a prompt. Grouping them is the work that closes this gap. Both engines ran the same chat, tool-call and thinking tests to the end.
+
+### Inkling-2-Mini against Strata 0.2.28
+
+Inkling-2-Mini (the 18.9 GB NVFP4exp-Q8 file with its draft head and picture tower) on LexiEngine's own Inkling runner, whose code is the same in `ad31b74` as in `990f5c8`; measured on `990f5c8` on December 5, 2026. Strata 0.2.28 (its Inkling engine 0.1.73, the newest release that day) was measured on December 6, 2026. Strata's 4-bit cache is refused on this card ("not supported on the HIP backend"), so it ran with its 8-bit cache; LexiEngine is shown with both.
+
+| What | LexiEngine, 4-bit cache | LexiEngine, 8-bit cache | Strata 0.2.28, 8-bit cache |
+|---|---:|---:|---:|
+| Reads a 4,096-token prompt | **2,589 tok/s** | 2,534 tok/s | 2,302 tok/s |
+| Writes after it | **75.6 tok/s** | 73.0 tok/s | 64.9 tok/s |
+| Reads a 16,384-token prompt | **2,443 tok/s** | 2,410 tok/s | 2,121 tok/s |
+| Writes after it (with the draft head) | **74.0 tok/s (143.2)** | 71.1 tok/s (141.2) | 54.2 tok/s |
+| Reads a 261,632-token prompt | **1,228 tok/s** | 1,228 tok/s | 828 tok/s |
+| Writes after it | **57.9 tok/s** | 49.6 tok/s | 12.7 tok/s |
+
+With the draft head on, the text was identical to plain generation in every run.
+
+### Qwen3.8 Flash-Next (94 GB) on one 24 GB card
+
+LexiEngine `ad31b74` at a 262,144-token context on December 6, 2026. The model is four times the card's memory; the engine keeps the experts it needs on the card and reads the rest from the drive.
+
+| Prompt tokens | Time to the first token | Prompt rate | Writes after it |
+|---:|---:|---:|---:|
+| 16k | 36.3 s | 441 tok/s | 7.8 tok/s |
+| 32k | 70.1 s | 456 tok/s | 19.4 tok/s |
+| 64k | 136.4 s | 469 tok/s | 14.6 tok/s |
+| 128k | 274.4 s | 466 tok/s | 10.6 tok/s |
+| 256k | 572.1 s | 448 tok/s | the model ended its answer at the first token |
+
+Strata was not run on Flash-Next on this version: the model pack it converts for itself has to be rebuilt first. The last comparison, on version `d484004`, is further down this page under its own date.
 
 ### Measured on version `d484004` (November 27–28, 2026), against llama.cpp and Strata
 
-The comparison with other engines was not repeated on `45f8ce5` (11/29/2026), `2922c5c` (11/30/2026) or `996260c` (12/1/2026). Everything in the table below was measured on version `d484004` (11/27/2026): the release
+This older list was not repeated in full on `45f8ce5` (11/29/2026), `2922c5c` (11/30/2026), `996260c` (12/1/2026), `990f5c8` (12/5/2026) or `ad31b74` (12/6/2026); this version's own comparison is above. Everything in the table below was measured on version `d484004` (11/27/2026): the release
 list on November 28, 2026 against **llama.cpp b12823** and, on Qwen3.8 Flash-Next, **Strata 0.2.23**, and Inkling-2-Mini on November 27–28, 2026
 against llama.cpp b12722 and Strata 0.2.23. Each engine ran the same model files with the same settings on the same
 card the same night. Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host kernel Linux 7.3, one slot, nothing else running, one run each. The LexiEngine binary for the release list was compiled with Rust 1.100.0-beta.7; the image carries the same source compiled with Rust 1.100.1. llama.cpp b12823 (published November 27, 2026) was the most recent llama.cpp release when the run started on November 28; it ran as the official Vulkan build on the RX 7900 XTX and the official CUDA 12.8 build on the RTX 2060. A short check on the 27B before the run put it level with b12722 on this card (2,048-token prompt 892.5 against 889.9 tok/s, generation 38.52 against 37.72 tok/s). Strata 0.2.23 (published November 27, 2026) was the most recent Strata release when the run started; for Qwen3.8 Flash-Next it runs its general engine, and the build it installs on Linux for the RX 7900 is engine 0.1.69, which the 0.2.23 release takes from 0.2.22 (the 0.2.23 release itself carries no Linux engine of that kind for this card).
@@ -443,7 +488,7 @@ The source tree is not in this repository; this is its layout, for orientation.
 
 ## Performance
 
-The comparison in this part was not repeated on versions `2922c5c` (11/30/2026) and `996260c` (12/1/2026); what was measured on `996260c` is the first table under [The numbers](#the-numbers). All tables in this part were measured on version `d484004` on November 28, 2026 (Inkling-2-Mini: November 27–28), against
+The comparison in this part was not repeated on versions `2922c5c` (11/30/2026), `996260c` (12/1/2026), `990f5c8` (12/5/2026) or `ad31b74` (12/6/2026); what was measured on `ad31b74` is in the first tables under [The numbers](#the-numbers). All tables in this part were measured on version `d484004` on November 28, 2026 (Inkling-2-Mini: November 27–28), against
 **llama.cpp b12823** and, on Qwen3.8 Flash-Next, **Strata 0.2.23** (its Linux RX 7900 engine 0.1.69, the build that the 0.2.23 release installs on this card). llama.cpp b12823 (published November 27, 2026) was the most recent llama.cpp release when the run started on November 28; it ran as the official Vulkan build on the RX 7900 XTX and the official CUDA 12.8 build on the RTX 2060. A short check on the 27B before the run put it level with b12722 on this card (2,048-token prompt 892.5 against 889.9 tok/s, generation 38.52 against 37.72 tok/s). Generation is tokens per second after the first
 token; each value is one run.
 
@@ -707,6 +752,41 @@ else running, November 21, 2026, on version `e2184ab`. Each value is one run; ge
   gap on small models and the current work.
 - Memory admission has to be exact. A 240,128-token context fits a 24 GB card only if working memory is charged
   once; the engine has no fixed memory budget and sizes itself from the card.
+
+---
+
+## New in version `ad31b74` (12/6/2026)
+
+**4 changes on top of `990f5c8`. Qwen4-35B now writes at full speed however long the server runs: about 92 to 100 tokens a second, and 118 to 135 with the model's own draft head, ahead of llama.cpp at every prompt length. Gemma 4 tool calls written in the model's own format are read, and the draft head works at a 65,536-token context. For the first time, the release benchmarks compare Qwen4 and MedGemma 2 with the newest llama.cpp, and Inkling with the newest Strata.**
+
+**Secure Boot:** the same development certificate as `990f5c8` and `996260c` (SHA-256 `292771943AD940C7F02F9DB8D69C47BFE6F88F8B6C42E7BCD38E6EDF4D483D8C`): a PC that started either with Secure Boot on starts this image as it is.
+
+### Qwen4 keeps its speed
+
+- **What was wrong:** `990f5c8` served Qwen4-35B at about 100 tokens a second for its first 30 or so requests, then dropped to 46 and stayed there until the server was restarted. A long test session or a busy chat client hit it within minutes.
+- **Why:** when the whole model fits on the card, the engine routes every token's experts on the card itself, which is the fast path. While it read a prompt, the engine also reshuffled experts by how often the prompt used them. With every expert already on the card, that reshuffle could only push one out. One block one expert short is enough to make the engine fall back, for good, to routing on the processor.
+- **The fix:** when the card holds the whole model, nothing is reshuffled, since there is nothing to gain. Where experts live changed; what the model computes did not.
+- **How we know:** 70 requests in a row now all run at 102 to 104 tokens a second, where the old engine fell to 48 at request 30. The full test session, with chat, tool calls, thinking, and prompts of up to 57,550 tokens, holds 90 to 100 tokens a second from start to end.
+
+### The draft head at long contexts
+
+- Qwen4-35B carries a small draft block inside its own file. With `--spec-type draft-mtp`, it suggests the next token and the full model checks it, so the text is exactly what plain generation writes, only faster: **118 to 135 tokens a second** instead of 90 to 100.
+- At a 65,536-token context, that block used to be loaded after the memory plan was made. It took the room the plan keeps free, and the first answer failed. The plan now counts the block before loading.
+- Two drafts per round still do not fit beside a 65,536-token context on a 24 GB card, and the server says so at start. One per round is the default, and it was also the fastest in every test.
+
+### Gemma 4 tool calls
+
+- Gemma 4 models can write a tool call in their own format, `<|tool_call>call:name{key:<|"|>text<|"|>}<tool_call|>`. LexiEngine read only the JSON form, so a model that answered in its own format (MedGemma 2 E4B did) returned the call as plain text.
+- Those calls are now read into the same checked JSON form as every other model's. Text that is not a complete call is left exactly as the model wrote it.
+
+### Measured this time
+
+- **Qwen4-35B against llama.cpp b13023:** LexiEngine writes faster after every prompt measured: 99.5 against 92.5 tokens a second after a short prompt, and 89.8 against 80.8 after 57,550 tokens. With the draft head it is 134.9 and 117.7. llama.cpp reads long prompts 1.5 to 2.9 times faster, and that is our next piece of work on this model.
+- **MedGemma 2 against llama.cpp b13023:** on E4B, LexiEngine writes faster up to about 14,000 tokens of prompt (148.8 against 130.5 tokens a second when the prompt is short). On the 26B mixture of experts, llama.cpp is clearly ahead, because LexiEngine still computes that model's experts one token at a time while reading a prompt.
+- **Inkling-2-Mini against Strata 0.2.28:** LexiEngine is ahead in every row. It writes 74.0 against 54.2 tokens a second after 16,384 tokens of prompt (143.2 with the draft head), and 57.9 against 12.7 after 261,632 tokens.
+- **Flash-Next (94 GB) on one 24 GB card:** the first token arrives 36 seconds after a 16,384-token prompt and 572 seconds after a 256,000-token one, with prompts read at 441 to 469 tokens a second.
+
+Every change, one line each: [all 4](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-ad31b74).
 
 ---
 
@@ -1674,41 +1754,41 @@ closed, and the test suite spends as much effort on what must be refused as on w
 
 ### Last test runs
 
-This is version `996260c`, 12/1/2026; its gate with Rust 1.100.1 (run 12/1): LexiEngine workspace 4,569 passed, 0 failed; server 633 passed, 0 failed; LexiKernel 961 passed, 0 failed; LexiOS 415 passed, 0 failed; the Panel gate passed with 0 failures. Every test in the tree was also run on this version (12/1): LexiOS with LexiKernel 7,941 passed, LexiEngine 6,055 passed, Panel 4,506 passed plus its large-disk tests in their own step, 0 failed; 18,502 in all. The table below is the run of version `996260c`, 12/1/2026, except where a row names another date. No physical machine has booted or installed this version; every boot and install check below ran in a virtual machine.
+This is version `ad31b74`, 12/6/2026; its gate with Rust 1.100.1 (run 12/6): LexiEngine 1,275 passed, 0 failed; LexiKernel 1,102 and its Linux interface 351 passed, 0 failed; LexiOS 79 and the extension crates 868 passed, 0 failed; the Panel gate 3,221 passed, 0 failed. Every test in the tree was also run on this version (12/6): LexiOS with LexiKernel 8,822 passed, 0 failed; LexiEngine 7,757 passed, 0 failed (device tests on the RX 7900 XTX); Panel 5,957 passed and 1 failed under load (a test of the agent audit log that waits at most 10 seconds for a busy lock; it passed five times of five on its own). The table below is the run of version `ad31b74`, 12/6/2026, except where a row names another date. No physical machine has booted or installed this version; every boot and install check below ran in a virtual machine.
 
 | Check | Result |
 |---|---|
-| Gate: LexiEngine workspace tests, including the VM host crates (Rust 1.100.1) | 4,569 passed, 0 failed |
-| Gate: LexiEngine server tests, CUDA and Vulkan; the Vulkan tests on the RX 7900 XTX | 633 passed, 0 failed |
-| Gate: LexiKernel suites | 961 passed, 0 failed |
-| Gate: LexiOS appliance, storage, setup and network packages | 415 passed, 0 failed |
-| Gate: Panel library, support crates and integration targets | 2,675 passed, 0 failed |
-| Gate: the two Panel tests that build 21 GB of files, in their own step | both pass (one of them failed in the parallel step under load and passed in its own step, as on earlier versions) |
-| Every test in the tree: LexiOS with LexiKernel | 7,941 passed, 0 failed |
-| Every test in the tree: LexiEngine (device tests on the RX 7900 XTX) | 6,055 passed, 0 failed |
-| Every test in the tree: Panel | 4,506 passed, 0 failed |
-| Install to an internal disk in a virtual machine, on the plain image of this version: install through the Panel, power off, start from the installed disk alone, data kept, second start (12/1) | 18 steps passed |
-| Nine Secure Boot starts and refusals of the image in a virtual machine, plain image and the image with Inkling-2-Mini inside (12/1) | all passed |
+| Gate: LexiEngine tests, including the server's CUDA and Vulkan tests; the Vulkan tests on the RX 7900 XTX (Rust 1.100.1) | 1,275 passed, 0 failed |
+| Gate: LexiKernel suites and its Linux interface | 1,102 and 351 passed, 0 failed |
+| Gate: LexiOS live system and extension crates | 79 and 868 passed, 0 failed |
+| Gate: Panel library, support crates, integration targets and firmware repeats | 3,221 passed, 0 failed |
+| Gate: the three Panel tests that build large files, each in its own step | all pass |
+| Every test in the tree: LexiOS with LexiKernel | 8,822 passed, 0 failed |
+| Every test in the tree: LexiEngine (device tests on the RX 7900 XTX) | 7,757 passed, 0 failed |
+| Every test in the tree: Panel | 5,957 passed, 1 failed under load and passed alone (see below) |
+| Install to an internal disk in a virtual machine, on the plain image: install through the Panel, power off, start from the installed disk alone, data kept, second start | 18 steps passed (12/6) |
+| Nine Secure Boot starts and refusals of the plain image in a virtual machine (12/6) | all passed |
 | LexiKernel with every many-CPU switch on, booted in a virtual machine at 2, 4 and 8 CPUs, 8 clients on the Panel for 40 s each (11/27, `d484004`; not repeated on this version) | 0 faults, 0 panics, 0 failed requests |
 | CUDA kernel suite on the RTX 2060, kernels compared on the card (11/17, `00e4654`) | 185 passed, 0 failed |
 | Compile check for Apple silicon, engine and Panel workspaces (no linking, nothing run; 11/12, `3db31f8`) | passed, 0 errors |
 | Windows programs on the image: installer, stick writer, Panel, engine (built and linked for 64-bit Windows, not yet run on Windows; 11/27, `d484004`) | built, 0 errors |
 
-The engine's Vulkan tests run on the GPU: in the gate and the full run of `996260c` they ran on the RX 7900 XTX. The device tests for
+The engine's Vulkan tests run on the GPU: in the gate and the full run of `ad31b74` they ran on the RX 7900 XTX. The device tests for
 Qwen3.8 Flash-Next need the 94 GB model file and are not part of this run; they were last run on the card separately on
 11/28/2026, on the Flash-Next source of version `45f8ce5` (whole-token comparison against the CPU reference, prompt chunks against token-by-token processing at 600
-and 2,400 tokens, prompt reuse through the server), and have not been repeated since; on `2922c5c` the logits of a 128k and a 256k prompt were compared with the earlier build's and were equal byte for byte. The two Panel tests that build 21 GB of files
-(`m11_build_thread_fields_and_quantizer_arguments`, `live_routes_in_isolated_home`) run in their own step of the gate
-with that space free; both passed on `996260c` (12/1/2026).
+and 2,400 tokens, prompt reuse through the server), and have not been repeated since; on `2922c5c` the logits of a 128k and a 256k prompt were compared with the earlier build's and were equal byte for byte. The three Panel tests that build large files
+(`m11_build_thread_fields_and_quantizer_arguments`, `live_routes_in_isolated_home`, `flavors_live_route_in_temp_home`) run in their own step of the gate
+with that space free; all three passed on `ad31b74` (12/6/2026).
 
 In the full run of `00e4654` and earlier full runs, the update tool's lock tests (`self25_*`, `u24_11_*`) failed
 intermittently when the whole suite ran in parallel and passed on their own. They are not part of the per-version
-gate; in the full run of `996260c` they passed.
+gate; in the full run of `ad31b74` they passed.
 
-Three tests fail when the machine is under load or short of free disk and pass alone (seen on `2922c5c`; on `996260c` the gate's parallel step again failed the first of them, which passed in its own step): the Panel's
-`m11_build_thread_fields_and_quantizer_arguments` (it failed in the gate's parallel step and passed in its own step)
-and `flavors_live_route_in_temp_home`, and the media tool's `host_rebinding_is_refused`. The full runs counted above are
-the ones in which nothing failed.
+Some tests fail when the machine is under load or short of free disk and pass alone. On earlier versions these were the Panel's
+`m11_build_thread_fields_and_quantizer_arguments` and `flavors_live_route_in_temp_home` and the media tool's `host_rebinding_is_refused`;
+all three passed on `ad31b74`. In the full Panel run of `ad31b74`, the agent audit test
+`concurrent_sessions_and_trait_producers_keep_complete_chains` gave up after waiting 10 seconds for a lock that other tests kept busy;
+run on its own it passed five times of five. The LexiOS and LexiEngine full runs had no failures.
 
 ### Proven
 
@@ -1727,14 +1807,14 @@ the ones in which nothing failed.
 - One USB image boots LexiOS on Linux 7.4-rc4 and LexiKernel, with Secure Boot on (in a VM), and grows its data
   partition to fill a physical stick on first boot.
 - The booted stick installs LexiOS to an internal disk from the Panel, and the installed disk starts on its own and
-  keeps its data (in a virtual machine, 12/1/2026, `996260c`, plain image).
+  keeps its data (in a virtual machine, 12/6/2026, `ad31b74`, plain image).
 - Upstream llama.cpp runs on LexiOS on original Rust runtime libraries.
 - TokenGate gate kernels on the RX 7900 XTX (Vulkan) and RTX 2060 (CUDA).
 - The Rust VM host runs guest code on real KVM in its test suite.
 
 ### Not yet proven
 
-- No physical machine has booted or installed version `996260c`.
+- No physical machine has booted or installed version `ad31b74`.
 - Booting the Secure Boot image on a physical Secure Boot PC.
 - Tensor parallel (experimental, off by default, new in `2922c5c`) on a machine with two fast cards: it was tested
   for correctness with several ranks on one card and across an RX 7900 XTX and an RTX 2060, and has not been
@@ -1753,12 +1833,13 @@ the ones in which nothing failed.
 ### Known gaps
 
 - Native installers: Linux and Windows are on the image (`linux/lexisuite-install`, `linux/lexisuite-flash`,
-  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `996260c`. None has
+  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `ad31b74`. None has
   been run on a range of real machines yet, and the Windows programs have not yet run on a Windows PC.
 - A system installed to an internal disk has no updater configuration yet (its Update page says so) and starts
   LexiOS on Linux only: LexiKernel is not installed to the disk.
-- The comparison with llama.cpp and Strata was not repeated on `2922c5c` or `996260c`: those tables are of version `d484004`
-  (November 27–28, 2026) and stay under that heading.
+- The full comparison list with llama.cpp and Strata was not repeated after `d484004`: those tables are of that version
+  (November 27–28, 2026) and stay under that heading. Version `ad31b74` has its own, shorter comparison (Qwen4-35B, MedGemma 2,
+  Inkling-2-Mini) at the top of [The numbers](#the-numbers); Strata was not run on Flash-Next on it.
 - Inkling 2 since `2922c5c` uses a new prompt attention kernel that sums in another order: its output is not bit for
   bit that of `45f8ce5` (same top token on 98.8% of 510 positions). `LEXI_INKLING_ATTN_FLASH=0` selects the old kernel.
 - On the LexiKernel boot entry uploads, the file manager and scheduled updates were not reliable in `2922c5c`; `996260c` changes the file calls they use (rename without replace, plain file copies), but they have not been tested again on that entry: use the LexiOS on Linux entry for them.
