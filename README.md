@@ -13,12 +13,12 @@ against llama.cpp and Strata, with the build and the date beside every number (s
 It is developed every day by its author as their own primary AI platform. The test counts in this file are
 those of the current version; every benchmark carries its own date and version.
 
-**Current version: `996260c`, 12/1/2026.** The USB image, this page, the wiki and the site describe this version. This page, the wiki and
-[lexipanel.com](https://lexipanel.com/) share the same benchmark results: a short list measured on this version on December 1, 2026, and the full release list, measured on version `d484004` on November 27–28, 2026 and labeled as such.
+**Current version: `990f5c8`, 12/5/2026.** The USB image and the download below are this version. Its benchmarks are being measured; until they are published, the numbers, test counts and notes further down this page are those of version `996260c` (12/1/2026) and say so where they appear. New in `990f5c8`: Qwen4 picture input on the GPU (Vulkan), matching the processor path token for token on five test pictures; the 21 chat-template, tool-call and tokenizer fixes; exact processor arithmetic by default; the Windows installer with its helper programs and services (built and tested on Linux, not yet run on a Windows PC). This page, the wiki and
+[lexipanel.com](https://lexipanel.com/) share the same benchmark results: a short list measured on version `996260c` on December 1, 2026, and the full release list, measured on version `d484004` on November 27–28, 2026 and labeled as such.
 
-**Download:** the development USB image `996260c` is on the download page at
+**Download:** the development USB image `990f5c8` is on the download page at
 [lexipanel.com/download](https://lexipanel.com/download/) and on Hugging Face at
-[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification (nine boot checks, 12/1/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
+[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification (nine boot checks, 12/5/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
 [github.com/W61k3r/LexiSuite-Releases/releases](https://github.com/W61k3r/LexiSuite-Releases/releases); the user
 guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and
 open the address shown on the screen.
