@@ -136,7 +136,7 @@ Comparisons in one line each:
 
 ## The numbers
 
-The current version is `996260c` (12/1/2026). This first table was measured on this version: LexiEngine only. It covers what changed in this version. The comparison with llama.cpp and Strata was not repeated on this version.
+The current version is `990f5c8` (12/5/2026); its measurements are running. This first table was measured on version `996260c` (12/1/2026): LexiEngine only. It covers what changed in this version. The comparison with llama.cpp and Strata was not repeated on this version.
 
 One Radeon RX 7900 XTX, one run each, December 1, 2026, version `996260c`. The right column is the same run on version `2922c5c` (November 30).
 
@@ -709,6 +709,45 @@ else running, November 21, 2026, on version `e2184ab`. Each value is one run; ge
   once; the engine has no fixed memory budget and sizes itself from the card.
 
 ---
+
+## New in version `990f5c8` (12/5/2026)
+
+**707 changes. Qwen4 models now read pictures on the graphics card, the chat-template and tokenizer code gets 21 fixes, the processor path computes exactly by default, and the Windows installer is complete with its helper programs and services.** The measurements of this version are running; until they are published, the speed tables on these pages are those of version `996260c` (12/1/2026) and say so.
+
+**Secure Boot:** the same development certificate as `996260c` (SHA-256 `292771943AD940C7F02F9DB8D69C47BFE6F88F8B6C42E7BCD38E6EDF4D483D8C`): a PC that started `996260c` with Secure Boot on starts this image as it is.
+
+### Pictures on the graphics card for Qwen4
+
+- **What it does:** a Qwen4 model served by LexiEngine on a Vulkan card (tested on the Radeon RX 7900 XTX) answers chat requests that carry one or more pictures, including a picture that has to be resized and a picture that leads to a tool call.
+- **How we know it is right:** the picture is prepared exactly as the model's reference does (the same resizing filter, full-precision projector weights, the same activation function), and on five test pictures the card produced exactly the same words, token for token, as the engine's own processor path.
+- **What was not yet measured on the card:** the half-precision projector file and very long conversations with pictures.
+
+### Exact arithmetic on the processor
+
+- The processor path used to round its inputs to 8-bit integers before multiplying, a shortcut that changes the words a model writes. It now multiplies in full precision by default, like the graphics card path, so a model gives the same answer on both. The old shortcut stays available as an option.
+- A new combined kernel for the most common weight formats (Q4_K, Q5_K, Q6_K, Q8_0, IQ4_XS) gives the same result bit for bit while doing less work.
+- Qwen 3.x models now start on the processor path (the start-up memory check had never worked there).
+
+### Chat templates, tool calls and tokenizers (21 fixes)
+
+- **Templates:** more of the template language that model files use is understood (escapes, chained comparisons, sorting options, string and number filters); all 14 bundled templates render byte for byte as before.
+- **Tool calls:** a reply that is plain JSON stays a reply, a marker inside a quoted argument no longer ends a call, and a call is taken only once it is complete.
+- **Tokenizers:** Gemma 4 and older SentencePiece models keep a real leading space when text is turned back into words; token numbers are unchanged for every model family checked.
+
+### Windows
+
+- The Windows payload now carries the Panel, LexiEngine, LexiAgent and the six helper programs the Panel starts (launcher, terminal, MCP, quantizer, trainer, utility), and the Panel finds them beside itself.
+- An all-users install registers the Panel and the engine as Windows services that start, report that they are running and stop cleanly.
+- The Windows build is compiled and tested on Linux; it has not yet run on a Windows PC.
+
+### The Panel and the rest
+
+- Every tab was read on a live LexiEngine instance and its wording, controls and numbers corrected (52 points, on the page and on the server).
+- All 45 language packs carry the new Panel phrases, translated.
+- Large picture requests wait up to 15 minutes for their answer instead of 2.
+- Named llama.cpp versions on the Builds page.
+
+Every change, one line each: [all 707](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-990f5c8).
 
 ## New in version `996260c` (12/1/2026)
 
