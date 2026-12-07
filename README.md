@@ -18,7 +18,7 @@ those of the current version; every benchmark carries its own date and version.
 
 **Download:** the development USB image `ad31b74` is on the download page at
 [lexipanel.com/download](https://lexipanel.com/download/) and on Hugging Face at
-[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). It passed its virtual-machine qualification (nine boot checks, 12/6/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
+[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). Two all-in-one images of this version have a model already in their model folder: [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) and [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image). It passed its virtual-machine qualification (nine boot checks, 12/6/2026); no physical machine has booted it yet. It is signed with the same development certificate as `2922c5c` and `45f8ce5`: a PC that started either with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
 [github.com/W61k3r/LexiSuite-Releases/releases](https://github.com/W61k3r/LexiSuite-Releases/releases); the user
 guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and
 open the address shown on the screen.
@@ -925,6 +925,12 @@ Where the others are ahead, it is shown too:
 - **Image checks:** nine Secure Boot checks and an 18-step install to a disk, in a virtual machine.
 - **Not yet on real hardware:** no physical machine has booted this version yet, and the Windows installer is built and tested on Linux but has not yet run on a Windows PC.
 
+### Download
+
+- `LexiSuite-ad31b74-secureboot-dev.img.xz`, 1.03 GB, SHA-256 `dd67eb69f59b29c03deabf8d5c8447e763838d8a4efd283eb9307405798c2fe9`: [download page](https://lexipanel.com/download/)
+- `LexiSuite-ad31b74-inkling-secureboot-dev.img.xz`, 19.0 GB, with Inkling-2-Mini and its image tower inside, SHA-256 `4c6441ca99dfa15c6d357e1ce3078d8a6450d2a206e900f22d122f5d65964826`: [Hugging Face](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA)
+- `LexiSuite-ad31b74-medgemma-secureboot-dev.img.xz`, 6.7 GB, with MedGemma 2 E4B and its image tower inside, SHA-256 `d16d1ea7f4140e9e31e49f7d14802282fb6d12dfb5a139f5b113610296775ab9`: [Hugging Face](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image). The model in this image was tested on the card with the image's own engine: its answers to 52 test prompts were word for word those of the release run, and with pictures on it named the colors and shapes of four test pictures. MedGemma is not for clinical use; Google's Health AI Developer Foundations terms apply to the model.
+
 ## New in version `990f5c8` (12/5/2026)
 
 **707 changes. Qwen4 models now read pictures on the graphics card, the chat-template and tokenizer code gets 21 fixes, the processor path computes exactly by default, and the Windows installer is complete with its helper programs and services.** The measurements of this version are running; until they are published, the speed tables on these pages are those of version `996260c` (12/1/2026) and say so.
@@ -1016,7 +1022,7 @@ Drafted output was identical to plain output in every Inkling run. Every Inkling
 Every test in the tree ran on this version: 18,502 tests, none failed (engine 6,055, LexiOS with LexiKernel 7,941, Panel 4,506). Gate with Rust 1.100.1: engine 4,569 passed, server 633, LexiKernel 961, LexiOS 415, none failed. Both images passed nine boot checks in a virtual machine, and the plain image passed the 18-step install to a disk.
 
 - `LexiSuite-996260c-secureboot-dev.img.xz`, 962 MB, SHA-256 `84c1049b838db078e1cc9ca80fc6fc0e85c87033e3f3777b0a531b1239eeab38`: [download page](https://lexipanel.com/download/)
-- The all-in-one image of this version (Inkling-2-Mini inside) is not published; its [Hugging Face page](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) holds the one of `2922c5c`.
+- The all-in-one image of this version (Inkling-2-Mini inside) is not published; its [Hugging Face page](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) then held the one of `2922c5c` and now holds that of `ad31b74`.
 
 ## New in version `2922c5c` (11/30/2026)
 
