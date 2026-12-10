@@ -13,7 +13,7 @@ against llama.cpp and Strata, with the build and the date beside every number (s
 It is developed every day by its author as their own primary AI platform. The test counts in this file are
 those of the current version; every benchmark carries its own date and version.
 
-**Current version: `0cb62e8`, 12/10/2026 (Testing Image 28).** The USB image and the download below are this version. New in `0cb62e8` (447 changes since `ad31b74`):
+**Current version: `4431349`, 12/10/2026 (Testing Image 28).** The USB image and the download below are this version. New in `4431349` (450 changes since `ad31b74`):
 
 - the Panel serves **HTTPS by itself** and prints its certificate fingerprint on the console;
 - the Panel has a **System monitor**, and **Chat follows the instance** you pick;
@@ -25,11 +25,11 @@ those of the current version; every benchmark carries its own date and version.
 - the Linux entry moves to **Linux 7.4-rc6**;
 - **178 security changes**; 256 independent reviews of the code were read for this version.
 
-See [New in version `0cb62e8`](#new-in-version-0cb62e8-12102026). Test counts and notes further down this page carry their own version and date. This page, the wiki and [lexipanel.com](https://lexipanel.com/) share the same benchmark results: the first Qwen4 figures of this line, the list measured on version `ad31b74` on December 5–6, 2026 against llama.cpp b13023 and Strata 0.2.28, and the full release list measured on version `d484004` on November 27–28, 2026, each labeled with its version.
+See [New in version `4431349`](#new-in-version-4431349-12102026). Test counts and notes further down this page carry their own version and date. This page, the wiki and [lexipanel.com](https://lexipanel.com/) share the same benchmark results: the first Qwen4 figures of this line, the list measured on version `ad31b74` on December 5–6, 2026 against llama.cpp b13023 and Strata 0.2.28, and the full release list measured on version `d484004` on November 27–28, 2026, each labeled with its version.
 
-**Download:** the development USB image `0cb62e8` is on the download page at
+**Download:** the development USB image `4431349` is on the download page at
 [lexipanel.com/download](https://lexipanel.com/download/) and on Hugging Face at
-[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). No all-in-one image is made for `0cb62e8`. Two all-in-one images of the earlier version `ad31b74` have a model already in their model folder: [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) and [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image). It passed its virtual-machine qualification (nine boot checks, 12/10/2026). No physical machine has booted it yet. It is signed with the same development certificate as every image since `45f8ce5`: a PC that started one of those with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
+[huggingface.co/Wa1k3r/LexiSuite](https://huggingface.co/Wa1k3r/LexiSuite). No all-in-one image is made for `4431349`. Two all-in-one images of the earlier version `ad31b74` have a model already in their model folder: [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-NVFP4exp-Q8-draft-LexiSuite-AIO-for-AMD-RDNA) and [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image). It passed its virtual-machine qualification (nine boot checks, 12/10/2026). No physical machine has booted it yet. It is signed with the same development certificate as every image since `45f8ce5`: a PC that started one of those with Secure Boot on starts this image as it is, and a PC that enrolled only the certificate of a stick older than `45f8ce5` must enroll the new one once (see [Install from USB](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-From-USB)). Earlier images are at
 [github.com/W61k3r/LexiSuite-Releases/releases](https://github.com/W61k3r/LexiSuite-Releases/releases); the user
 guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and
 open the address shown on the screen.
@@ -42,7 +42,7 @@ open the address shown on the screen.
 ![Rust](https://img.shields.io/badge/rust-1.100.1-b7410e?style=flat-square)
 ![Lines](https://img.shields.io/badge/Rust-2.57M%20lines-2b6cb0?style=flat-square)
 ![Crates](https://img.shields.io/badge/crates-552-2b6cb0?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-23%2C153-2b6cb0?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-23%2C155-2b6cb0?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-Vulkan%20%7C%20CUDA-2f855a?style=flat-square)
 ![Status](https://img.shields.io/badge/status-development-d69e2e?style=flat-square)
 ![License](https://img.shields.io/badge/license-free%20personal%20%7C%20%24100%2Fyr%20commercial-4a5568?style=flat-square)
@@ -100,8 +100,8 @@ What you get, concretely:
 - **Not only its own engine.** The Panel also runs and manages llama.cpp, vLLM, Camelid, audio.cpp,
   stable-diffusion.cpp and ComfyUI, sets up Hermes agents and Open WebUI against them, and attaches to Ollama, LM Studio
   and any OpenAI-compatible server ([details](#it-also-runs-the-engines-and-front-ends-you-already-use)).
-- **Security that is tested, not asserted:** about 5,300 of the 23,153 test functions in the source of `0cb62e8` are named for a refusal, a rejection, tampering, bounds, forgery or invalid input.
-- **Read by outside reviewers:** before `0cb62e8`, two rounds of independent security review divided the code into 284 areas, each for a fresh reviewer. 256 reviews came back, and 182 changes in `0cb62e8` came out of them.
+- **Security that is tested, not asserted:** about 5,300 of the 23,155 test functions in the source of `4431349` are named for a refusal, a rejection, tampering, bounds, forgery or invalid input.
+- **Read by outside reviewers:** before `4431349`, two rounds of independent security review divided the code into 284 areas, each for a fresh reviewer. 256 reviews came back, and 182 changes in `4431349` came out of them.
 
 ---
 
@@ -135,7 +135,7 @@ What follows from owning every layer:
   exact at a 240,000-token context, the allocator, the admission rule and the kernel interface were all in reach.
 - **One rule set.** The same permission function decides every page, form and guided-task step; the same fail-closed
   policy applies from the boot loader to an HTTP route.
-- **One language.** 2,569,585 lines of Rust in 6,063 files (version `0cb62e8`); `unsafe` is confined to drivers, hardware paths and
+- **One language.** 2,569,682 lines of Rust in 6,063 files (version `4431349`); `unsafe` is confined to drivers, hardware paths and
   FFI boundaries.
 - **It can be reasoned about by one person, or one AI.** The whole system is in one repository with one build.
 
@@ -153,9 +153,9 @@ Comparisons in one line each:
 
 ## The numbers
 
-### The current version (`0cb62e8`, December 10, 2026)
+### The current version (`4431349`, December 10, 2026)
 
-`0cb62e8` changes how Qwen4-35B-A3B runs on Vulkan. Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day.
+`4431349` changes how Qwen4-35B-A3B runs on Vulkan. Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day. The figures were measured on `0cb62e8`; `4431349` differs from it only in how prompts are read for models wider than 2,048 values, which this model is not.
 
 | What | LexiEngine `0cb62e8` | with the draft head | LexiEngine `ad31b74`, same day | llama.cpp b13132 |
 |---|---:|---:|---:|---:|
@@ -793,11 +793,11 @@ else running, November 21, 2026, on version `e2184ab`. Each value is one run; ge
 
 ---
 
-## New in version `0cb62e8` (12/10/2026)
+## New in version `4431349` (12/10/2026)
 
-**447 changes since `ad31b74` of December 6. The Panel serves HTTPS on its own, with no setup. It has a System monitor, and Chat follows the instance you pick. Qwen4's draft head writes exactly the text that plain decoding writes, and the way Qwen4 runs on the graphics card was reworked from prompt reading to the draft head. The quantizer gains a measured remake pipeline with resumable calibration. 256 independent reviews of the code, each of one area, came back and were read, and 182 changes in this version came from them. One USB image, all Rust, our own code, no cloud.**
+**450 changes since `ad31b74` of December 6. The Panel serves HTTPS on its own, with no setup. It has a System monitor, and Chat follows the instance you pick. Qwen4's draft head writes exactly the text that plain decoding writes, and the way Qwen4 runs on the graphics card was reworked from prompt reading to the draft head. The quantizer gains a measured remake pipeline with resumable calibration. 256 independent reviews of the code, each of one area, came back and were read, and 182 changes in this version came from them. One USB image, all Rust, our own code, no cloud.**
 
-The image `6eb9366` of December 9 was an interim development image of this line, not a numbered release; it went out with a short notice only. These notes cover everything since `ad31b74`, including what `6eb9366` already carried. The complete list of changes is on [Every change in 0cb62e8](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-0cb62e8).
+The image `6eb9366` of December 9 was an interim development image of this line, not a numbered release; it went out with a short notice only. These notes cover everything since `ad31b74`, including what `6eb9366` already carried. The complete list of changes is on [Every change in 4431349](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-4431349).
 
 ### The Panel speaks HTTPS by default
 
@@ -840,7 +840,7 @@ Qwen4-35B-A3B drafts tokens ahead with the model's own draft head, and the main 
 - Long prompts no longer skip a verify chunk.
 - Verify rows use the same arithmetic as the normal decode step.
 
-On the integration build of December 9, plain decoding and drafting one, two and three tokens ahead gave the same text on all three test prompts (code, prose and a summary). The Panel offers one or two tokens ahead. The later changes to the verify pass in `0cb62e8` are each checked bit for bit against the form they replace. Models whose expert mix uses Q6_K matrices can now draft as well.
+On the integration build of December 9, plain decoding and drafting one, two and three tokens ahead gave the same text on all three test prompts (code, prose and a summary). The Panel offers one or two tokens ahead. The later changes to the verify pass in `4431349` are each checked bit for bit against the form they replace. Models whose expert mix uses Q6_K matrices can now draft as well.
 
 The draft head now scores the first 65,536 token ids by default (`LEXI_QWEN4EXP_MTP_HEAD_ROWS=0` scores them all). It also scores the sequence's own rare tokens, so a reduced head still finds the words the text keeps using.
 
@@ -848,7 +848,7 @@ The draft head now scores the first 65,536 token ids by default (`LEXI_QWEN4EXP_
 
 About a hundred and twenty changes rework how Qwen4-35B-A3B runs on Vulkan. They cover the route and the experts, the fused expert glue, the stream mix, attention, the delta rule, the indexer, prompt tiles for Q5_K, Q6_K and Q8_0, the verify pass of drafted tokens, and the greedy pick across many workgroups. Most of them are on by default. The ones marked "behind a switch" in the change list stay off, and a few that measured slower were taken out again.
 
-Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day.
+Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day. The figures were measured on `0cb62e8`; `4431349` differs from it only in how prompts are read for models wider than 2,048 values, which this model is not.
 
 [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) has the method and the tables.
 
@@ -878,7 +878,7 @@ The same release adds the Qwen4 checkpoint import and Gemma 4 mixture-of-experts
 
 ### Security fixes in this version
 
-178 changes in this version make something safer. Each is listed here as fixed; the [change list](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-0cb62e8) has every one.
+178 changes in this version make something safer. Each is listed here as fixed; the [change list](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-4431349) has every one.
 
 - **Sign-in.** Failed sign-ins are counted per address: the fifth failure within 15 minutes starts a wait, and the wait doubles with each further failure, up to 15 minutes. For IPv6 the whole /64 network has a second, larger count that starts its wait at the 64th failure, because one host can use many addresses of its network. So one machine guessing wrong no longer locks out its neighbours, and a guesser who rotates addresses still meets a limit.
 - **Setup code.** The fifth wrong setup code from one address makes that address wait a minute, and the wait grows with each further wrong code, up to 15 minutes. Wrong codes from other addresses never refuse an address that has not itself entered a wrong one, so the person reading the code off the machine's screen always gets a first try.
@@ -904,29 +904,29 @@ The same release adds the Qwen4 checkpoint import and Gemma 4 mixture-of-experts
 
 ### The work behind this version
 
-- **Size of the change.** 489 commits since `ad31b74` (447 changes and 42 merges) touch 541 files and add 87,006 lines. By kind: 131 new or changed behaviour, 46 fixes, 178 security, 92 internal (tests, tools, switches that are off by default, work tried and taken out again). By product: LexiEngine 153, LexiPanel 110, LexiOS and LexiKernel 60, the quantizer 63, LexiAgent 35, installers 11, build, tests and documentation 15.
-- **The source now.** 2,569,585 lines of Rust in 6,063 files and 552 crates, with 23,153 test functions, 675 more than `ad31b74` (research code under `experimental/` is not counted).
+- **Size of the change.** 492 commits since `ad31b74` (450 changes and 42 merges) touch 541 files and add 87,103 lines. By kind: 131 new or changed behaviour, 47 fixes, 178 security, 94 internal (tests, tools, switches that are off by default, work tried and taken out again). By product: LexiEngine 153, LexiPanel 110, LexiOS and LexiKernel 60, the quantizer 63, LexiAgent 35, installers 11, build, tests and documentation 18.
+- **The source now.** 2,569,682 lines of Rust in 6,063 files and 552 crates, with 23,155 test functions, 677 more than `ad31b74` (research code under `experimental/` is not counted).
 - **Reviews.** The code was sent out for independent review in three rounds, each review covering one area: 284 areas went out and 256 reviews came back and were read against the code. 182 changes in this version came from them: 39 were already in the interim build `6eb9366`, 120 more from the second round, 23 from the third. 30 further changes close work left from the rounds of November. A new round over the whole tree is running; its results belong to a later version.
 - **Format readers.** 24 new crates (`lexi-agent-re-*`), 26,128 lines with 301 tests, hold the readers behind LexiAgent's file inspection tools. Every one was read a second time by another reviewer before it was merged.
-- **Known issue in `0cb62e8`: Qwen3.8 Flash-Next.** On the Vulkan backend this version cannot answer with a model of this family whose hidden width is above 2,048 (Qwen3.8 Flash-Next is 2,560 wide): the model loads, and every request ends with "inference failed". Qwen4-35B-A3B is not affected. Until the next version, start the engine with `LEXI_QWEN4EXP_INJECT_NORM=0` in its environment; Flash-Next then answers as it did on `ad31b74`. Found on December 10, 2026, after this version was published.
+- **Replaces `0cb62e8`: Qwen3.8 Flash-Next answers again.** The first build of this image, `0cb62e8` (published on December 10, 2026 and replaced the same day), could not answer on the Vulkan backend with a model of the Qwen4 family wider than 2,048 values: Qwen3.8 Flash-Next (2,560 wide) loaded, and every request ended with "inference failed". `4431349` is `0cb62e8` plus that one correction and its tests; nothing else differs. Anyone who installed `0cb62e8` can either take this image or start the engine with `LEXI_QWEN4EXP_INJECT_NORM=0`.
 
 ### How this version was tested
 
-- **Full test sweeps of `0cb62e8`, December 10, 2026.** Each workspace is built from scratch, and its test programs run three or four at a time; a program that fails beside others is run again alone:
+- **Full test sweeps of `4431349`, December 10, 2026.** Each workspace is built from scratch, and its test programs run three or four at a time; a program that fails beside others is run again alone:
 
   | Workspace | Passed | Failed |
   |---|---|---|
-  | LexiEngine | 7,935 (670 test programs) | 0 |
-  | Panel | 6,393 (463 programs) | 0 |
+  | LexiEngine | 7,936 (670 test programs) | 0 |
+  | Panel | 6,392 (463 programs) | 0 |
   | LexiOS with LexiKernel | 8,895 (434 programs) | 0 |
 
-  In the Panel sweep two test programs (`panel_usability` and the page walker's `stand_in`) failed while they ran beside others and passed when run again alone; they are counted as passed. No other program failed. Three Panel tests that build large files are not part of the sweep; they belong to the large-disk step of the merge gates.
-- **Merge gates.** The engine gate ran on `ece14d3`, one commit before `0cb62e8` (the later commit changes one test file): 5,979 engine tests and 755 server tests passed, none failed. Merge gates A and B ran on `0cb62e8` on December 10, 2026 and both ended with exit 0.
+  In the Panel sweep one test program (the Panel library's own tests) failed while it ran beside others and passed when run again alone; it is counted as passed. No other program failed. Three Panel tests that build large files are not part of the sweep; they ran and passed in the large-disk step of merge gate B on this head.
+- **Merge gates.** The engine gate and merge gates A and B ran on `4431349` on December 10, 2026: 5,979 engine tests and 756 server tests passed, none failed; gates A and B: exit 0 (10 steps).
 - **Image.** The image passed its virtual-machine qualification on December 10, 2026: nine of nine checks, six starts with Secure Boot on (LexiKernel and the Linux entry) and three refusals (no enrolled certificate, a tampered kernel, a tampered rollback update), and LexiKernel also started under the AMD IOMMU.
 
 ### Not in this version
 
-These are in progress and not in `0cb62e8`:
+These are in progress and not in `4431349`:
 
 - the Panel form for launch recommendations (the recommendation is in the API);
 - the measured-quantization workflow as a Panel function (it is a command-line tool);
@@ -937,7 +937,7 @@ These are in progress and not in `0cb62e8`:
 
 ### Download
 
-- `LexiSuite-0cb62e8-secureboot-dev.img.xz`, 990 MiB, SHA-256 `d86297ef339aed5ef010d0feb39fcb936af479d95ca56cc2fe60d645db09db83`. It is on the [download page](https://lexipanel.com/download/), on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite) and on the Releases page.
+- `LexiSuite-4431349-secureboot-dev.img.xz`, 990 MiB, SHA-256 `6b241b9487860369fca0e1a2775017973fe938953cbb23b4b95e414819b29dbf`. It is on the [download page](https://lexipanel.com/download/), on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite) and on the Releases page.
 - No all-in-one image with a model inside is made for this version. The model images of `ad31b74` stay where they are.
 - Secure Boot: the image is signed with the same development certificate as `ad31b74` (SHA-256 `292771943AD940C7F02F9DB8D69C47BFE6F88F8B6C42E7BCD38E6EDF4D483D8C`), so a PC that started that image with Secure Boot on starts this one as it is.
 
@@ -1934,7 +1934,7 @@ Write the image to a stick ([lexipanel.com/download](https://lexipanel.com/downl
 install LexiOS to an internal disk ([Install to disk](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-To-Disk); in the image since `45f8ce5`, 11/29/2026; tested in a virtual machine only).
 Or install the Panel and engine on a computer that keeps its own operating system, from the stick's `LEXISUITE` volume:
 
-| System | On image `0cb62e8` | Guide |
+| System | On image `4431349` | Guide |
 |---|---|---|
 | Linux (x86_64, systemd) | `linux/lexisuite-install` (install for one user or all users, run from the stick, upgrade, roll back, uninstall, check) and the stick writer `linux/lexisuite-flash` | [Install on Linux](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Linux) |
 | Windows 10 / 11 (x64) | `windows/LexiSuite-Setup.exe`, the stick writer `windows/lexisuite-flash.exe`, and the Panel and engine in `suite/windows-x86_64/`; built and its tests run on the build machine, untested on a Windows PC so far | [Install on Windows](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Windows) |
@@ -2016,7 +2016,7 @@ closed, and the test suite spends as much effort on what must be refused as on w
 **By the numbers (this source):**
 - 481 of 597 crate roots forbid `unsafe` outright and 29 more deny it; `unsafe` is confined to 255 of 5,899 Rust files
   (drivers, the kernel's hardware paths, the VM host's system-call wrapper and FFI boundaries).
-- 23,153 test functions (version `0cb62e8`), of which about 5,300 are named for refusal, rejection, tamper, bounds, forgery or invalid-input cases.
+- 23,155 test functions (version `4431349`), of which about 5,300 are named for refusal, rejection, tamper, bounds, forgery or invalid-input cases.
 
 **Cryptography that does not rest on one problem** (version `990f5c8` and later)
 - Our own Rust implementations of ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), LMS with HSS (SP 800-208), SHA-3 and Shamir secret sharing, every parameter set checked against the official test files and an independent implementation.
@@ -2085,21 +2085,21 @@ closed, and the test suite spends as much effort on what must be refused as on w
 
 ### Last test runs
 
-This is version `0cb62e8`, 12/10/2026, built with Rust 1.100.1.
+This is version `4431349`, 12/10/2026, built with Rust 1.100.1.
 
 | Check | Result |
 |---|---|
-| Full sweep of `0cb62e8`: LexiEngine, 670 test programs, device tests on the RX 7900 XTX (12/10) | 7,935 passed, 0 failed |
-| Full sweep of `0cb62e8`: Panel, 463 test programs (12/10) | 6,393 passed, 0 failed |
-| Full sweep of `0cb62e8`: LexiOS with LexiKernel, 434 test programs (12/10) | 8,895 passed, 0 failed |
-| Engine gate on `ece14d3`, one commit before `0cb62e8`: engine and server tests (12/10) | 5,979 and 755 passed, 0 failed |
-| Merge gates A and B on `0cb62e8` (12/10) | exit 0 (10 steps) |
-| Boot and Secure Boot checks of the `0cb62e8` image in a virtual machine | 9 of 9 passed (12/10/2026): six starts with Secure Boot on (LexiKernel and the Linux entry) and three refusals (no enrolled certificate, a tampered kernel, a tampered rollback update), and LexiKernel also started under the AMD IOMMU |
+| Full sweep of `4431349`: LexiEngine, 670 test programs, device tests on the RX 7900 XTX (12/10) | 7,936 passed, 0 failed |
+| Full sweep of `4431349`: Panel, 463 test programs (12/10) | 6,392 passed, 0 failed |
+| Full sweep of `4431349`: LexiOS with LexiKernel, 434 test programs (12/10) | 8,895 passed, 0 failed |
+| Engine gate on `4431349`: engine and server tests (12/10) | 5,979 and 756 passed, 0 failed |
+| Merge gates A and B on `4431349` (12/10) | exit 0 (10 steps) |
+| Boot and Secure Boot checks of the `4431349` image in a virtual machine | 9 of 9 passed (12/10/2026): six starts with Secure Boot on (LexiKernel and the Linux entry) and three refusals (no enrolled certificate, a tampered kernel, a tampered rollback update), and LexiKernel also started under the AMD IOMMU |
 | LexiKernel with every many-CPU switch on, booted in a virtual machine at 2, 4 and 8 CPUs, 8 clients on the Panel for 40 s each (11/27, `d484004`; not repeated on this version) | 0 faults, 0 panics, 0 failed requests |
 | CUDA kernel suite on the RTX 2060, kernels compared on the card (11/17, `00e4654`) | 185 passed, 0 failed |
 | Compile check for Apple silicon, engine and Panel workspaces (no linking, nothing run; 11/12, `3db31f8`) | passed, 0 errors |
 
-The sweeps build each workspace from scratch and run its test programs three or four at a time; a program that fails beside others is run again alone. In the Panel sweep two test programs (`panel_usability` and the page walker's `stand_in`) failed while they ran beside others and passed when run again alone; they are counted as passed. No other program failed. Three Panel tests that build large files are not part of the sweep; they belong to the large-disk step of the merge gates. `ece14d3` and `0cb62e8` differ by one commit, which changes one test file.
+The sweeps build each workspace from scratch and run its test programs three or four at a time; a program that fails beside others is run again alone. In the Panel sweep one test program (the Panel library's own tests) failed while it ran beside others and passed when run again alone; it is counted as passed. No other program failed. Three Panel tests that build large files are not part of the sweep; they ran and passed in the large-disk step of merge gate B on this head.
 
 The device tests for Qwen3.8 Flash-Next need the 94 GB model file and are not part of the sweep; they were last run on the card separately on 11/28/2026, on the Flash-Next source of version `45f8ce5`, and have not been repeated since.
 
@@ -2118,7 +2118,7 @@ The device tests for Qwen3.8 Flash-Next need the 94 GB model file and are not pa
   RTL8125B 2.5G card bind, the card gets its address over DHCP and serves the Panel to another machine, it answers
   ping, and the USB keyboard works on the local console.
 - One USB image boots LexiOS on Linux 7.4 and LexiKernel, with Secure Boot on (in a VM), and grows its data
-  partition to fill a physical stick on first boot (shown on the image of `0cb62e8` in a virtual machine, 12/10/2026).
+  partition to fill a physical stick on first boot (shown on the image of `4431349` in a virtual machine, 12/10/2026).
 - The booted stick installs LexiOS to an internal disk from the Panel, and the installed disk starts on its own and
   keeps its data (in a virtual machine, 12/6/2026, `ad31b74`, plain image).
 - Upstream llama.cpp runs on LexiOS on original Rust runtime libraries.
@@ -2127,7 +2127,7 @@ The device tests for Qwen3.8 Flash-Next need the 94 GB model file and are not pa
 
 ### Not yet proven
 
-- No physical machine has booted or installed version `0cb62e8`.
+- No physical machine has booted or installed version `4431349`.
 - Booting the Secure Boot image on a physical Secure Boot PC.
 - Tensor parallel (experimental, off by default, new in `2922c5c`) on a machine with two fast cards: it was tested
   for correctness with several ranks on one card and across an RX 7900 XTX and an RTX 2060, and has not been
@@ -2146,7 +2146,7 @@ The device tests for Qwen3.8 Flash-Next need the 94 GB model file and are not pa
 ### Known gaps
 
 - Native installers: Linux and Windows are on the image (`linux/lexisuite-install`, `linux/lexisuite-flash`,
-  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `0cb62e8`. None has
+  `windows/LexiSuite-Setup.exe`, `windows/lexisuite-flash.exe`); the macOS installer is not on image `4431349`. None has
   been run on a range of real machines yet, and the Windows programs have not yet run on a Windows PC.
 - A system installed to an internal disk has no updater configuration yet (its Update page says so) and starts
   LexiOS on Linux only: LexiKernel is not installed to the disk.
