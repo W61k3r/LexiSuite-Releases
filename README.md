@@ -155,9 +155,16 @@ Comparisons in one line each:
 
 ### The current version (`0cb62e8`, December 10, 2026)
 
-`0cb62e8` changes how Qwen4-35B-A3B runs on Vulkan. Measured so far, in development runs for this line on one Radeon RX 7900 XTX (the figures published with the interim build `6eb9366` on December 9): about 2,420 tokens a second reading a prompt, at 14,000 and at 57,000 tokens; about 121 tokens a second writing; about 139 with the model's own draft head. The full benchmark run has not been made on `0cb62e8`, and these figures were not measured again on it.
+`0cb62e8` changes how Qwen4-35B-A3B runs on Vulkan. Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day.
 
-A full table for `0cb62e8` will be added when the benchmark run is made.
+| What | LexiEngine `0cb62e8` | with the draft head | LexiEngine `ad31b74`, same day | llama.cpp b13132 |
+|---|---:|---:|---:|---:|
+| Writes after a 45-token prompt | 158.9 tok/s | **194.3 tok/s** | 19.6 tok/s | 98.0 tok/s |
+| Writes after a 57,549-token prompt | 146.1 tok/s | **176.7 tok/s** | 19.2 tok/s | 85.0 tok/s |
+| Reads a 14,339-token prompt | 2,452 tok/s | 2,472 tok/s | 724 tok/s | **2,603 tok/s** |
+| Reads a 57,549-token prompt | 2,426 tok/s | **2,441 tok/s** | 701 tok/s | 1,812 tok/s |
+
+Measured on December 10, 2026 on version `0cb62e8`. Qwen4-35B-A3B UD-IQ4_XS at a 65,536-token context, served over the chat API: 256 tokens written after each prompt, temperature 0, thinking off. One Radeon RX 7900 XTX capped at 291 W, Intel i7-9700, host kernel Linux 7.3, one request at a time, nothing else running, the model read from NVMe. Each cell is the median of 3 runs; the draft head ran at depth 1 (at most one drafted token a round). llama.cpp b13132 is the official Vulkan release build (on this box since December 9, 2026), the newest release on the day of the run. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day.
 
 The tables below are of version `ad31b74` and carry its name.
 
@@ -841,7 +848,7 @@ The draft head now scores the first 65,536 token ids by default (`LEXI_QWEN4EXP_
 
 About a hundred and twenty changes rework how Qwen4-35B-A3B runs on Vulkan. They cover the route and the experts, the fused expert glue, the stream mix, attention, the delta rule, the indexer, prompt tiles for Q5_K, Q6_K and Q8_0, the verify pass of drafted tokens, and the greedy pick across many workgroups. Most of them are on by default. The ones marked "behind a switch" in the change list stay off, and a few that measured slower were taken out again.
 
-Measured so far, in development runs for this line on one Radeon RX 7900 XTX (the figures published with the interim build `6eb9366` on December 9): about 2,420 tokens a second reading a prompt, at 14,000 and at 57,000 tokens; about 121 tokens a second writing; about 139 with the model's own draft head. The full benchmark run has not been made on `0cb62e8`, and these figures were not measured again on it.
+Measured on December 10, 2026 on `0cb62e8` on one Radeon RX 7900 XTX (Qwen4-35B-A3B UD-IQ4_XS, 65,536-token context, 3 runs a cell, medians): 158.9 tokens a second writing after a 45-token prompt and 146.1 after 57,549 tokens; 194.3 and 176.7 with the model's own draft head; reading a prompt at 2,426 to 2,452 tokens a second. `ad31b74`, measured again the same day on this file, wrote 19.2 to 19.6 and read 701 to 757 tokens a second. This table uses the UD-IQ4_XS file of the model. It is not comparable with the table published for `ad31b74`, which used UD-Q4_K_M; `ad31b74` was measured again here, on the same UD-IQ4_XS file, the same day.
 
 [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) has the method and the tables.
 
@@ -901,6 +908,7 @@ The same release adds the Qwen4 checkpoint import and Gemma 4 mixture-of-experts
 - **The source now.** 2,569,585 lines of Rust in 6,063 files and 552 crates, with 23,153 test functions, 675 more than `ad31b74` (research code under `experimental/` is not counted).
 - **Reviews.** The code was sent out for independent review in three rounds, each review covering one area: 284 areas went out and 256 reviews came back and were read against the code. 182 changes in this version came from them: 39 were already in the interim build `6eb9366`, 120 more from the second round, 23 from the third. 30 further changes close work left from the rounds of November. A new round over the whole tree is running; its results belong to a later version.
 - **Format readers.** 24 new crates (`lexi-agent-re-*`), 26,128 lines with 301 tests, hold the readers behind LexiAgent's file inspection tools. Every one was read a second time by another reviewer before it was merged.
+- **Known issue in `0cb62e8`: Qwen3.8 Flash-Next.** On the Vulkan backend this version cannot answer with a model of this family whose hidden width is above 2,048 (Qwen3.8 Flash-Next is 2,560 wide): the model loads, and every request ends with "inference failed". Qwen4-35B-A3B is not affected. Until the next version, start the engine with `LEXI_QWEN4EXP_INJECT_NORM=0` in its environment; Flash-Next then answers as it did on `ad31b74`. Found on December 10, 2026, after this version was published.
 
 ### How this version was tested
 
