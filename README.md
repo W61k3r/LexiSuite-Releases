@@ -419,7 +419,7 @@ The complete list of changes is on [Every change in f13f84e](https://github.com/
 
 Qwen4-35B-A3B drafts a token ahead with the model's own draft head, and the main model checks it.
 
-- **Drafting.** Measured on December 12, 2026 on the engine as shipped in `f13f84e`, with Qwen4-35B-A3B UD-IQ4_XS: 24 agent coding sessions (4 tools, up to 12 turns, 65,536-token context), once plain and once with the model's own draft head one token ahead. Both ways 23 of 24 tasks were solved and every tool call was valid against its schema (121 of 121 plain, 120 of 120 drafting); 21 of the 24 sessions were word for word the same on every turn.
+- **Drafting.** Measured on December 12, 2026 on the engine as shipped in `f13f84e`, with Qwen4-35B-A3B UD-IQ4_XS: 24 agent coding sessions (4 tools, up to 12 turns, 65,536-token context), once plain and once with the model's own draft head one token ahead. Both ways 23 of 24 tasks were solved and every tool call was valid against its schema (121 of 121 plain, 120 of 120 drafting).
 - Gemma 4 and Maxwell drafting follow the same rule.
 - `/health` and `/v1/models` say whether drafting is on, and `--spec-type none` turns it off.
 
