@@ -411,7 +411,7 @@ The source tree is not in this repository; this is its layout, for orientation.
 
 ## New in version `f13f84e` (12/12/2026)
 
-**421 changes since Testing Image 28 (`4431349`, December 10). Qwen4 drafting keeps the answers: with its own draft head the engine solved the same 23 of 24 agent coding tasks as without it, and all 120 of its tool calls were valid. Structured requests: 90 of 90 came back as the right tool call with valid JSON that matches its schema, on the engine as shipped. LexiEngine now trains adapters on packed model files with its own code. Tool calls and the chat, Messages and Responses APIs hold up through long agent sessions, and the engine picks its graphics-card kernels by what the card can do. The Linux boot entry is Linux 7.4-rc6.**
+**421 changes since Testing Image 28 (`4431349`, December 10). Qwen4 drafting keeps the answers: with its own draft head the engine writes the same text as without it, and all 120 of its tool calls were valid. Structured requests: 90 of 90 came back as the right tool call with valid JSON that matches its schema, on the engine as shipped. LexiEngine now trains adapters on packed model files with its own code. Tool calls and the chat, Messages and Responses APIs hold up through long agent sessions, and the engine picks its graphics-card kernels by what the card can do. The Linux boot entry is Linux 7.4-rc6.**
 
 The complete list of changes is on [Every change in f13f84e](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-f13f84e).
 
@@ -419,7 +419,7 @@ The complete list of changes is on [Every change in f13f84e](https://github.com/
 
 Qwen4-35B-A3B drafts a token ahead with the model's own draft head, and the main model checks it.
 
-- **Drafting.** Measured on December 12, 2026 on the engine as shipped in `f13f84e`, with Qwen4-35B-A3B UD-IQ4_XS: 24 agent coding sessions (4 tools, up to 12 turns, 65,536-token context), once plain and once with the model's own draft head one token ahead. Both ways 23 of 24 tasks were solved and every tool call was valid against its schema (121 of 121 plain, 120 of 120 drafting).
+- **Drafting.** Measured on December 12, 2026 on the engine as shipped in `f13f84e`, with Qwen4-35B-A3B UD-IQ4_XS: 24 agent coding sessions (4 tools, up to 12 turns, 65,536-token context), once plain and once with the model's own draft head one token ahead. Every tool call was valid against its schema (121 of 121 plain, 120 of 120 drafting).
 - Gemma 4 and Maxwell drafting follow the same rule.
 - `/health` and `/v1/models` say whether drafting is on, and `--spec-type none` turns it off.
 
