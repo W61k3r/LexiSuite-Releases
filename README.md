@@ -141,6 +141,21 @@ Comparisons in one line each:
 
 ### Measured on version `d85535a` (December 14, 2026)
 
+**Against llama.cpp.** LexiEngine `d85535a` (December 14, 2026) against the last measured llama.cpp, b13132 (December 10, 2026): one Radeon RX 7900 XTX capped at 291 W, the same Qwen4-35B-A3B UD-IQ4_XS file on both, one request at a time; from 129,877 tokens up a 4-bit cache of the same size on both, rotated (q4_0h) on LexiEngine, q4_0 on llama.cpp.
+
+| Prompt tokens | First token: LexiEngine | llama.cpp | Reads: LexiEngine | llama.cpp | Writes: LexiEngine | llama.cpp | Writes, drafting: LexiEngine | llama.cpp |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 57,549 (65,536-token context) | **20.6 s** | 31.8 s | **2,796 tok/s** | 1,812 tok/s | **145.7 tok/s** | 85.0 tok/s | **181.1 tok/s** | 100.2 tok/s |
+| 129,877 | **57.7 s** | 164.6 s | **2,289 tok/s** | 792 tok/s | | 78.4 tok/s | **168.1 tok/s** | 89.3 tok/s |
+| 250,348 | **117.8 s** | 429.0 s | **2,151 tok/s** | 586 tok/s | **124.4 tok/s** | 67.9 tok/s | **138.3 tok/s** | 82.4 tok/s |
+
+| Writes after a prompt of (65,536-token context) | LexiEngine | llama.cpp | Drafting: LexiEngine | llama.cpp |
+|---:|---:|---:|---:|---:|
+| 45 tokens | **162.7 tok/s** | 98.0 tok/s | **198.7 tok/s** | 109.1 tok/s |
+| 3,659 tokens | **155.0 tok/s** | 96.5 tok/s | **189.4 tok/s** | 110.9 tok/s |
+| 14,339 tokens | **151.5 tok/s** | 93.9 tok/s | **188.3 tok/s** | 108.5 tok/s |
+| 57,549 tokens | **145.7 tok/s** | 85.0 tok/s | **181.1 tok/s** | 100.2 tok/s |
+
 **Accuracy on `d85535a`.** Measured on December 14, 2026 on the engine as shipped in the image (Qwen4-35B-A3B UD-IQ4_XS, one Radeon RX 7900 XTX):
 
 | Check | LexiEngine `d85535a` |
