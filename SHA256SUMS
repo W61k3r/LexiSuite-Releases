@@ -1,2 +1,4 @@
-c35bb1558e5e0c156acbc7e9bb348ba25b1f5f3ef74efc0299f2f1426fa843b3  LexiSuite-f13f84e-secureboot-dev.img (after: xz -d LexiSuite-f13f84e-secureboot-dev.img.xz)
-78483dbd365aa2dcd1249d03fa09327771a74ea9516975e2aaed3dcb7f6b04f8  LexiSuite-f13f84e-secureboot-dev.img.xz
+fdb34eab60143c1f97f907c20c1591be3d0001c353d01d279d25b07704098168  LexiSuite-d85535a-secureboot-dev.img (after: xz -d LexiSuite-d85535a-secureboot-dev.img.xz)
+172830ecaf22fbffbd5831403384f5569997dabbabfd132633decbd0dc90625d  LexiSuite-d85535a-secureboot-dev.img.xz
+5afe1cc0bd982da485d3756f6e3b0b077df24860127733e9a466cc5982a9ff5e  LexiSuite-d85535a-developer.img (after: xz -d LexiSuite-d85535a-developer.img.xz)
+b68cfa3e7f014eef4ee5c190ee575e1a848361a10a65109d93b4d8f0365ca367  LexiSuite-d85535a-developer.img.xz
