@@ -22,7 +22,7 @@ those of the current version; every benchmark carries its own date and version.
 
 See [New in version `d85535a`](#new-in-version-d85535a-12142026). Every figure and how it was measured is on the [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) page.
 
-**Download:** both editions of `d85535a` are on [lexipanel.com/download](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite): **LexiSuite** and **LexiSuite Developer**. Both passed all nine boot checks, Secure Boot included. The user guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and open the address shown on the screen.
+**Download:** both editions of `d85535a` are on [lexipanel.com/download](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite): **LexiSuite** and **LexiSuite Developer**. LexiSuite passed all nine boot checks, Secure Boot included; LexiSuite Developer boots from the same partitions, byte for byte. The user guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and open the address shown on the screen.
 
 <div align="center">
 
@@ -77,7 +77,7 @@ What you get, concretely:
 - **Plug in a USB stick, boot, open a browser.** The machine finds its GPUs, checks the engine can use them, and
   shows the Panel on the network. Download a model from the Panel and chat with it or point any OpenAI or Anthropic
   client at it.
-- **An engine that keeps its speed as the context grows.** On version `d85535a` (December 14, 2026), on one Radeon RX 7900 XTX, Qwen4-35B-A3B reads a 250,348-token prompt at 2,151 tok/s and gives its first token after 117.8 s, then writes 124.4 tok/s; after 503,973 tokens of input it still writes 102.7 tok/s.
+- **An engine that keeps its speed as the context grows.** On version `d85535a` (December 14, 2026), on one Radeon RX 7900 XTX, Qwen4-35B-A3B reads a 250,348-token prompt at 2,151 tok/s (first token after 117.8 s) and, with its draft head, writes 138.3 tok/s after it; after 503,973 tokens of input it still writes 116.9 tok/s.
 - **An agent of its own.** LexiAgent carries a coding or operations task from request to done with the model on your own card: search, exact edits and multi-file patches with undo, a terminal in a sandbox, careful Git, web pages as data, outside tool servers, skills, slash commands, hooks and plug-ins. One gate decides every call, and every action lands in a chained record.
 - **Built for the day the math breaks.** Every signature in the suite is doubled with a second family (lattice or hash-based), key exchange mixes unrelated methods with a pre-shared secret, LexiKernel's boot chain needs a hash-only signature beside RSA, and the owner's approvals can travel over a one-time pad, which no math shortcut, P=NP included, can open.
 - **Everything else an AI box needs, in the same GUI:** model library and downloads, per-GPU instances, benchmarks
@@ -141,20 +141,22 @@ Comparisons in one line each:
 
 ### Measured on version `d85535a` (December 14, 2026)
 
-**Against llama.cpp.** LexiEngine `d85535a` (December 14, 2026) against the last measured llama.cpp, b13132 (December 10, 2026): one Radeon RX 7900 XTX capped at 291 W, the same Qwen4-35B-A3B UD-IQ4_XS file on both, one request at a time; from 129,877 tokens up a 4-bit cache of the same size on both, rotated (q4_0h) on LexiEngine, q4_0 on llama.cpp.
+**Against llama.cpp.** LexiEngine `d85535a` (December 14, 2026) against the last measured llama.cpp, b13132 (December 10, 2026): one Radeon RX 7900 XTX capped at 291 W, the same Qwen4-35B-A3B UD-IQ4_XS file on both, one request at a time. Drafting: both engines draft one token ahead with the model's own draft head; on LexiEngine the text is the same as without it. From 129,877 tokens up a 4-bit cache of the same size on both, rotated (q4_0h) on LexiEngine, q4_0 on llama.cpp.
 
-| Prompt tokens | First token: LexiEngine | llama.cpp | Reads: LexiEngine | llama.cpp | Writes: LexiEngine | llama.cpp | Writes, drafting: LexiEngine | llama.cpp |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 57,549 (65,536-token context) | **20.6 s** | 31.8 s | **2,796 tok/s** | 1,812 tok/s | **145.7 tok/s** | 85.0 tok/s | **181.1 tok/s** | 100.2 tok/s |
-| 129,877 | **57.7 s** | 164.6 s | **2,289 tok/s** | 792 tok/s | | 78.4 tok/s | **168.1 tok/s** | 89.3 tok/s |
-| 250,348 | **117.8 s** | 429.0 s | **2,151 tok/s** | 586 tok/s | **124.4 tok/s** | 67.9 tok/s | **138.3 tok/s** | 82.4 tok/s |
-
-| Writes after a prompt of (65,536-token context) | LexiEngine | llama.cpp | Drafting: LexiEngine | llama.cpp |
+| Writes after a prompt of | LexiEngine, drafting | llama.cpp, drafting | LexiEngine, plain | llama.cpp, plain |
 |---:|---:|---:|---:|---:|
-| 45 tokens | **162.7 tok/s** | 98.0 tok/s | **198.7 tok/s** | 109.1 tok/s |
-| 3,659 tokens | **155.0 tok/s** | 96.5 tok/s | **189.4 tok/s** | 110.9 tok/s |
-| 14,339 tokens | **151.5 tok/s** | 93.9 tok/s | **188.3 tok/s** | 108.5 tok/s |
-| 57,549 tokens | **145.7 tok/s** | 85.0 tok/s | **181.1 tok/s** | 100.2 tok/s |
+| 45 tokens (65,536-token context) | **198.7 tok/s** | 109.1 tok/s | 162.7 tok/s | 98.0 tok/s |
+| 3,659 tokens | **189.4 tok/s** | 110.9 tok/s | 155.0 tok/s | 96.5 tok/s |
+| 14,339 tokens | **188.3 tok/s** | 108.5 tok/s | 151.5 tok/s | 93.9 tok/s |
+| 57,549 tokens | **181.1 tok/s** | 100.2 tok/s | 145.7 tok/s | 85.0 tok/s |
+| 129,877 tokens (262,144-token context) | **168.1 tok/s** | 89.3 tok/s | | 78.4 tok/s |
+| 250,348 tokens (262,144-token context) | **138.3 tok/s** | 82.4 tok/s | 124.4 tok/s | 67.9 tok/s |
+
+| Reading the prompt | First token: LexiEngine | llama.cpp | Reads: LexiEngine | llama.cpp |
+|---:|---:|---:|---:|---:|
+| 57,549 tokens | **20.6 s** | 31.8 s | **2,796 tok/s** | 1,812 tok/s |
+| 129,877 tokens | **57.7 s** | 164.6 s | **2,289 tok/s** | 792 tok/s |
+| 250,348 tokens | **117.8 s** | 429.0 s | **2,151 tok/s** | 586 tok/s |
 
 **Accuracy on `d85535a`.** Measured on December 14, 2026 on the engine as shipped in the image (Qwen4-35B-A3B UD-IQ4_XS, one Radeon RX 7900 XTX):
 
@@ -203,7 +205,7 @@ Large Q8_0 weight products now take 64 prompt tokens per GPU workgroup, which is
 
 > LexiSuite is a vertically integrated local-AI platform written in Rust: its own inference engine (LexiEngine),
 > control panel (LexiPanel), agent (LexiAgent), appliance OS (LexiOS) and kernel (LexiKernel) in one 3.08-million-line codebase that
-> boots from a USB image, in two editions: LexiSuite and LexiSuite Developer. Its engine is original code. On a Radeon RX 7900 XTX, Qwen4-35B-A3B on version `d85535a` (December 14, 2026) reads a 250,348-token prompt at 2,151 tok/s and writes 124.4 tok/s after it. It is free for public, private, personal
+> boots from a USB image, in two editions: LexiSuite and LexiSuite Developer. Its engine is original code. On a Radeon RX 7900 XTX, Qwen4-35B-A3B on version `d85535a` (December 14, 2026) reads a 250,348-token prompt at 2,151 tok/s and, with its draft head, writes 138.3 tok/s after it. It is free for public, private, personal
 > and educational use, and US$100 per instance per year commercially.
 
 No other project ships kernel, OS, engine, panel and agent as one Rust system. Every performance figure carries its date, its version and the competing version.
