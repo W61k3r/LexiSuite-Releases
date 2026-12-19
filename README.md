@@ -424,7 +424,7 @@ The complete list of changes is on [Every change in 780bccb](https://github.com/
 
 ### One image
 
-- The LexiSuite image is the developer image, `LexiSuite-780bccb-developer.img.xz`: the whole system with the offline Rust development kit on board (a Rust toolchain, an offline crate store and the `lexi-dev` tools). Turn the kit on in the Panel under LexiAgent.
+- The LexiSuite image is the developer image, `LexiSuite-780bccb-developer.img.xz`: the whole system with offline Rust development tools on board (a Rust toolchain, an offline crate store and the `lexi-dev` tools). Turn the kit on in the Panel under LexiAgent.
 
 ### LexiAgent on other Linux machines
 
@@ -468,7 +468,7 @@ The complete list of changes is on [Every change in 780bccb](https://github.com/
 ### The Panel and lexi-ctl
 
 - `lexi-ctl` reaches the Panel from the terminal: instances, parameters, models, Fit, chat, benchmarks, training, fleet, host, storage and more, with a confirmation flag on every command that changes something ([Panel command line](https://github.com/W61k3r/LexiSuite-Releases/wiki/Panel-Command-Line)).
-- Development tools pages over the `lexi-dev` kit, for administrators: Repository, Build and test, Search work tree, Objects, Images, Agent work and Development tools. Loom and Shaders pages.
+- Development tools pages over the `lexi-dev` tools, for administrators: Repository, Build and test, Search work tree, Objects, Images, Agent work and Development tools. Loom and Shaders pages.
 - A Checks section on the LexiAgent page runs `lexi-agent bench` and `lexi-agent redteam`, and inspects or installs packed skills.
 - Fleet: a setting chooses which machines may send kernel crash messages to a Panel; fleet machines only by default.
 
