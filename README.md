@@ -13,16 +13,18 @@ against llama.cpp and Strata, with the build and the date beside every number (s
 It is developed every day by its author as their own primary AI platform. **As of December 10, 2026, its author has put 1,000 hours of direct work into this project.** The test counts in this file are
 those of the current version; every benchmark carries its own date and version.
 
-**Current version: `d85535a`, 12/14/2026 (Testing Image 30), the largest release so far.** 446 changes since `f13f84e`, 464,015 more lines of Rust and 207 new crates. New in `d85535a`:
-- **LexiSuite Developer**, a second edition with an offline Rust toolchain, crate store and the `lexi-dev` tools on the image;
-- an **agent swarm**: a lead agent splits a task among workers on the same engine, with a Swarm page that records and can cancel a run;
-- **Knowledge and Tables** for LexiAgent: search over your documents, exact answers computed from CSV files;
-- **Fit and abliteration from a model of any precision**, with an advisory below full precision;
-- Qwen4 **reads long prompts 10 to 16% faster** than `f13f84e`, with the same answers.
+**Current version: `780bccb`, 12/19/2026 (Testing Image 31), a security and feature release.** 380 changes since `d85535a`, 67,078 more lines of Rust and 8 new crates. New in `780bccb`:
+- **LexiAgent on other Linux machines**: packages for 64-bit ARM and 64-bit Intel/AMD Linux on the image, with an installer that also uninstalls;
+- a **pinned link to an engine on another machine**: TLS 1.3 with hybrid post-quantum key exchange, trust by certificate pin, the engine's key read from a private file, set up from the Panel;
+- **GPIO, I2C, SPI, serial and PWM** for LexiAgent, only what an allow-list names, every output change asked and recorded;
+- an **Engine switches** page in the Panel and `lexi-ctl parameters switches` for every switch the engine reads;
+- **more of the Panel in your language**: 4,256 more interface texts translated across 44 languages, so far more of the Panel follows the chosen language;
+- **launch parameters passed on, never refused**: a value outside the checked range is a warning, and the engine starts with it;
+- **one image**: the developer image, with the offline Rust development kit on board.
 
-See [New in version `d85535a`](#new-in-version-d85535a-12142026). Every figure and how it was measured is on the [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) page.
+The engine gives the same answers at the same speed as `d85535a` (62 of 62 test answers identical, December 19, 2026). See [New in version `780bccb`](#new-in-version-780bccb-12192026). Every figure and how it was measured is on the [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) page.
 
-**Download:** both editions of `d85535a` are on [lexipanel.com/download](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite): **LexiSuite** and **LexiSuite Developer**. LexiSuite passed all nine boot checks, Secure Boot included; LexiSuite Developer boots from the same partitions, byte for byte. The user guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and open the address shown on the screen.
+**Download:** the image of `780bccb`, `LexiSuite-780bccb-developer.img.xz`, is on [lexipanel.com/download](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite). It passed all nine boot checks, Secure Boot included. The user guide is the [wiki](https://github.com/W61k3r/LexiSuite-Releases/wiki). Flash the image to a USB stick, boot it, and open the address shown on the screen.
 
 <div align="center">
 
@@ -30,9 +32,9 @@ See [New in version `d85535a`](#new-in-version-d85535a-12142026). Every figure a
 
 ![Language](https://img.shields.io/badge/language-Rust%202024-b7410e?style=flat-square)
 ![Rust](https://img.shields.io/badge/rust-1.100.1-b7410e?style=flat-square)
-![Lines](https://img.shields.io/badge/Rust-3.08M%20lines-2b6cb0?style=flat-square)
-![Crates](https://img.shields.io/badge/crates-761-2b6cb0?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-25%2C915%20passed-2b6cb0?style=flat-square)
+![Lines](https://img.shields.io/badge/Rust-3.14M%20lines-2b6cb0?style=flat-square)
+![Crates](https://img.shields.io/badge/crates-769-2b6cb0?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-26%2C503%20passed-2b6cb0?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-Vulkan%20%7C%20CUDA-2f855a?style=flat-square)
 ![License](https://img.shields.io/badge/license-free%20personal%20%7C%20%24100%2Fyr%20commercial-4a5568?style=flat-square)
 
@@ -60,8 +62,8 @@ LexiSuite is five products built to work as one system:
 |---|---|---|
 | **LexiEngine** | Native Rust inference server: GGUF models on Vulkan, CUDA and CPU, with OpenAI-compatible and Anthropic Messages-compatible HTTP APIs | [Engine API](https://github.com/W61k3r/LexiSuite-Releases/wiki/Engine-API) |
 | **LexiPanel** | Authenticated browser control plane for models, instances, GPUs, storage, fleets, training and virtual machines: 1,165 features, 59 guided tasks | [Panel overview](https://github.com/W61k3r/LexiSuite-Releases/wiki/Panel-Overview) |
-| **LexiAgent** | An AI agent of our own (`lexi-agent`): reads, edits and runs a project with the model you host, every call behind one gate, commands in a kernel-enforced sandbox, supervised from the Panel; an agent swarm, Knowledge and Tables, Skills and Prompts. 136,470 lines of Rust with the swarm | [LexiAgent](https://github.com/W61k3r/LexiSuite-Releases/wiki/LexiAgent) |
-| **LexiOS** | Rust-first appliance OS that boots straight into the Panel (Linux 7.4-rc6 in the newest image): init, network, firewall, storage, setup, updates | [LexiOS and Secure Boot](https://github.com/W61k3r/LexiSuite-Releases/wiki/Panel-LexiOS-and-Secure-Boot) |
+| **LexiAgent** | An AI agent of our own (`lexi-agent`): reads, edits and runs a project with the model you host, every call behind one gate, commands in a kernel-enforced sandbox, supervised from the Panel; an agent swarm, Knowledge and Tables, Skills and Prompts; packages for other Linux machines, 64-bit ARM and Intel/AMD. 146,242 lines of Rust with the swarm | [LexiAgent](https://github.com/W61k3r/LexiSuite-Releases/wiki/LexiAgent) |
+| **LexiOS** | Rust-first appliance OS that boots straight into the Panel (Linux 7.4-rc7 in the newest image): init, network, firewall, storage, setup, updates | [LexiOS and Secure Boot](https://github.com/W61k3r/LexiSuite-Releases/wiki/Panel-LexiOS-and-Secure-Boot) |
 | **LexiKernel** | Rust kernel with a Linux ABI, built around inference workloads; has booted real hardware and served the Panel from it | [Kernels](https://github.com/W61k3r/LexiSuite-Releases/wiki/Kernels) |
 
 This repository holds the releases and the documentation: the images are on the
@@ -87,7 +89,7 @@ What you get, concretely:
 - **Not only its own engine.** The Panel also runs and manages llama.cpp, vLLM, Camelid, audio.cpp,
   stable-diffusion.cpp and ComfyUI, sets up Hermes agents and Open WebUI against them, and attaches to Ollama, LM Studio
   and any OpenAI-compatible server ([details](#it-also-runs-the-engines-and-front-ends-you-already-use)).
-- **Security that is tested, not asserted:** about 6,500 of the 29,531 test functions in the source of `d85535a` are named for a refusal, a rejection, tampering, bounds, forgery or invalid input.
+- **Security that is tested, not asserted:** about 6,500 of the 29,875 test functions in the source of `780bccb` are named for a refusal, a rejection, tampering, bounds, forgery or invalid input.
 
 ---
 
@@ -121,7 +123,7 @@ What follows from owning every layer:
   exact at a 240,000-token context, the allocator, the admission rule and the kernel interface were all in reach.
 - **One rule set.** The same permission function decides every page, form and guided-task step; the same fail-closed
   policy applies from the boot loader to an HTTP route.
-- **One language.** 3,075,060 lines of Rust in 7,389 files and 761 crates (version `d85535a`); `unsafe` is confined to drivers, hardware paths and
+- **One language.** 3,142,138 lines of Rust in 7,539 files and 769 crates (version `780bccb`); `unsafe` is confined to drivers, hardware paths and
   FFI boundaries.
 - **It can be reasoned about by one person, or one AI.** The whole system is in one repository with one build.
 
@@ -140,6 +142,8 @@ Comparisons in one line each:
 ## The numbers
 
 ### Measured on version `d85535a` (December 14, 2026)
+
+**Version `780bccb` gives the same answers and the same speed as `d85535a`:** checked December 19, 2026 on the same card and model file, 62 of 62 test answers identical, reading and writing speed within 1%. The tables below were measured on `d85535a` and carry their dates.
 
 **Accuracy on `d85535a`.** Measured on December 14, 2026 on the engine as shipped in the image (Qwen4-35B-A3B UD-IQ4_XS, one Radeon RX 7900 XTX):
 
@@ -190,8 +194,8 @@ After a 503,973-token prompt (524,288-token context, December 15, 2026) LexiEngi
 ### Summary
 
 > LexiSuite is a vertically integrated local-AI platform written in Rust: its own inference engine (LexiEngine),
-> control panel (LexiPanel), agent (LexiAgent), appliance OS (LexiOS) and kernel (LexiKernel) in one 3.08-million-line codebase that
-> boots from a USB image, in two editions: LexiSuite and LexiSuite Developer. Its engine is original code. On a Radeon RX 7900 XTX, Qwen4-35B-A3B on version `d85535a` (December 14, 2026), drafting with its own draft head, writes 1.7 to 1.8 times as fast as llama.cpp b13335 (December 15, 2026, the newest release) from short prompts to 250,348 tokens of input. It is free for public, private, personal
+> control panel (LexiPanel), agent (LexiAgent), appliance OS (LexiOS) and kernel (LexiKernel) in one 3.14-million-line codebase that
+> boots from one USB image, with an offline Rust development kit on board. Its engine is original code. On a Radeon RX 7900 XTX, Qwen4-35B-A3B on version `d85535a` (December 14, 2026), drafting with its own draft head, writes 1.7 to 1.8 times as fast as llama.cpp b13335 (December 15, 2026, the newest release) from short prompts to 250,348 tokens of input. It is free for public, private, personal
 > and educational use, and US$100 per instance per year commercially.
 
 No other project ships kernel, OS, engine, panel and agent as one Rust system. Every performance figure carries its date, its version and the competing version.
@@ -259,7 +263,7 @@ license.
 
 ### LexiAgent: an agent of our own
 
-`lexi-agent` carries a task from request to done with the model you host on LexiEngine: it plans, searches and reads a project, knows its symbols without a language server, makes exact edits and multi-file patches as one undoable transaction, runs commands in a terminal inside a kernel-enforced sandbox, uses Git with fixed argument lists, fetches web pages as data, and calls outside Model Context Protocol tool servers. It picks up skills, slash commands, hooks and plug-ins in the formats people already use. One gate decides every call, a shield contains text that tries to give orders, secrets are removed before the model sees them, and every action goes into a chained record. The Panel's LexiAgent page (System, Software) starts, answers and stops supervised sessions against a model instance you choose. Details: [New in version `ad31b74`](#new-in-version-ad31b74-1262026).
+`lexi-agent` carries a task from request to done with the model you host on LexiEngine: it plans, searches and reads a project, knows its symbols without a language server, makes exact edits and multi-file patches as one undoable transaction, runs commands in a terminal inside a kernel-enforced sandbox, uses Git with fixed argument lists, fetches web pages as data, and calls outside Model Context Protocol tool servers. It picks up skills, slash commands, hooks and plug-ins in the formats people already use. One gate decides every call, a shield contains text that tries to give orders, secrets are removed before the model sees them, and every action goes into a chained record. The Panel's LexiAgent page (System, Software) starts, answers and stops supervised sessions against a model instance you choose. Details: [LexiAgent](https://github.com/W61k3r/LexiSuite-Releases/wiki/LexiAgent).
 
 ### Typed decisions
 
@@ -412,62 +416,83 @@ The source tree is not in this repository; this is its layout, for orientation.
 
 ---
 
-## New in version `d85535a` (12/14/2026)
+## New in version `780bccb` (12/19/2026)
 
-**446 changes since Testing Image 29 (`f13f84e`, December 12), the largest release so far: 464,015 more lines of Rust and 207 new crates. A second edition, LexiSuite Developer, carries a complete offline Rust development kit. LexiAgent gains an agent swarm, Knowledge and Tables. Fit and abliteration take a model of any precision. Qwen4 reads long prompts 10 to 16% faster, with the same answers.**
+**380 changes since Testing Image 30 (`d85535a`, December 14), a security and feature release: 67,078 more lines of Rust and 8 new crates. LexiAgent runs on other Linux machines, 64-bit ARM and 64-bit Intel/AMD, reaches a LexiEngine on another machine over a pinned link, and uses the GPIO, I2C, SPI, serial and PWM an allow-list names. The Panel has an Engine switches page and passes every launch parameter on. There is one image, the developer image. The engine gives the same answers at the same speed as `d85535a`.**
 
-The complete list of changes is on [Every change in d85535a](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-d85535a).
+The complete list of changes is on [Every change in 780bccb](https://github.com/W61k3r/LexiSuite-Releases/wiki/Changes-780bccb).
 
-### LexiSuite Developer
+### One image
 
-- A second image of the same version with a development kit on board: a Rust toolchain, an offline crate store and the `lexi-dev` tools, 30 command families to build, test, format, lint, search, edit, document, benchmark and version Rust projects on the machine itself, with no network.
-- Turn it on in the Panel under LexiAgent; the Terminal and LexiAgent then use it in your own project folders.
-- The kit is written in LexiSuite's own Rust: 341,576 lines, including its own version control, HTTP client, regular expressions, linker planning and image tools.
+- The LexiSuite image is the developer image, `LexiSuite-780bccb-developer.img.xz`: the whole system with the offline Rust development kit on board (a Rust toolchain, an offline crate store and the `lexi-dev` tools). Turn the kit on in the Panel under LexiAgent.
 
-### Agent swarm
+### LexiAgent on other Linux machines
 
-- One lead agent splits a task among workers that run on the same engine, checks their results, retries or gives up by rule, cancels branches and records every decision.
-- The Swarm page shows each run as it goes and can cancel it.
+- The image's `LEXISUITE` volume carries LexiAgent for Linux machines that run it on their own: `agent/linux-arm64/` for 64-bit ARM and `agent/linux-x86_64/` for 64-bit Intel/AMD.
+- Each folder holds the program, `install.sh`, an AppArmor profile, a udev rule for PWM, `README.txt` and `SHA256SUMS`. `install.sh` checks the files and the machine before it changes anything, installs for one account or for all, and `--uninstall` removes exactly what it installed.
+- Steps: [LexiAgent on other Linux machines](https://github.com/W61k3r/LexiSuite-Releases/wiki/LexiAgent#on-other-linux-machines).
 
-### Knowledge, Tables, Skills and Prompts
+### An engine on another machine
 
-- **Knowledge.** LexiAgent searches your documents and answers with the passages it used.
-- **Tables.** Questions about a CSV file in the workspace are answered exactly, by computing them, not by guessing from the text.
-- **Skills and Prompts.** Pages to see, edit and test the agent's skills and prompts, a prompt builder, and a course on writing prompts.
+- `lexi-engine --tls-auto DIR` makes its own identity once and serves TLS 1.3 with hybrid post-quantum key exchange (X25519MLKEM768) only. Its start log prints the certificate pin and the matching `lexi-agent` options.
+- LexiAgent trusts that engine by its pin, not by a certificate authority: `--endpoint https://HOST:PORT/v1 --endpoint-pin HEX`, with the engine's API key read from a file only its owner can read (`--model-key-file`). The key travels only inside the link. `lexi-agent setup` saves the address, the pin and the key file.
+- In the Panel, the LexiAgent page has a Model connection section (route, engine address, certificate pin, key file), and an instance on a network address offers the link and shows its pin and agent line.
+- Details: [LexiEngine on the network](https://github.com/W61k3r/LexiSuite-Releases/wiki/Engine-Network-Access).
 
-### Fit and abliteration from any precision
+### GPIO, I2C, SPI, serial and PWM
 
-- A model of any precision can be the source of Fit and of abliteration. Below full precision the Panel says what that means for the result, an 8-bit source a note and a lower one a caution, and goes on.
+- LexiAgent's `board` part reaches only the GPIO lines, I2C and SPI devices, serial ports and PWM channels that the person's own allow-list names, each read or read-write. Every output change is asked of the person and written to the session record.
+- The same list serves `lexi-agent board info`, `get`, `set`, `release` and `pwm` from the terminal. A Board section on the Panel's LexiAgent page edits the list and reads the lines.
 
-### Memory and models
+### Languages
 
-- Switching the main model uses the engine's own memory plan, so a model is admitted at the context it can really hold: Qwen4-35B at a 262,144-token context on a 24 GB card.
-- Chat answers straight after a model switch.
-- Adapter training on the graphics card (Vulkan) is in the images.
+- 4,256 more interface texts translated across 44 languages, so far more of the Panel follows the chosen language. Texts that are not translated yet stay in English.
+
+### Engine switches and launch parameters
+
+- An **Engine switches** page for every Lexi Engine instance lists every switch the engine program reads, with its label, help, default and the value running now; administrators save the operator switches for the next start. From the terminal: `lexi-ctl parameters switches`, `switch-get`, `switch-set` and `switch-unset`.
+- Launch parameters are passed on, never refused: a value outside the checked range, an option the installed engine does not report, or a memory estimate that comes out short is a warning, and the engine starts with the value given. The engine does the same for its cache and memory settings and for settings in its environment.
+
+### Placement in memory and on disk
+
+- `--tensor-placement auto|ram|file` chooses where weights live for Qwen4 on the processor, Qwen4 on Vulkan and Gemma 4 on Vulkan; the plan reports the choice (Panel setting `TENSOR_PLACEMENT`).
+- `--prefix-archive-mib` keeps prompt prefixes of Qwen4 on the processor in files on disk, checked and restored exactly (Panel setting `PREFIX_ARCHIVE_MIB`).
+- Qwen4 on Vulkan with more experts than fit on the card keeps the experts decoding uses on the card and the rest in a packed file beside the model.
+
+### For agent clients
+
+- Requests that agent clients send are served: a field the engine does not use is named in a notice, a request that names another model is answered by the loaded one, a request without an output limit may use half the context, and requests that arrive while the model loads wait their turn.
+- A reasoning-loop guard notices a reply that goes round in circles, records it and, by default, closes the thinking and answers once more without it (`--reasoning-loop`, on the Parameters page).
+- Text in a request that spells a chat control token is read as text by default.
+
+### The Panel and lexi-ctl
+
+- `lexi-ctl` reaches the Panel from the terminal: instances, parameters, models, Fit, chat, benchmarks, training, fleet, host, storage and more, with a confirmation flag on every command that changes something ([Panel command line](https://github.com/W61k3r/LexiSuite-Releases/wiki/Panel-Command-Line)).
+- Development tools pages over the `lexi-dev` kit, for administrators: Repository, Build and test, Search work tree, Objects, Images, Agent work and Development tools. Loom and Shaders pages.
+- A Checks section on the LexiAgent page runs `lexi-agent bench` and `lexi-agent redteam`, and inspects or installs packed skills.
+- Fleet: a setting chooses which machines may send kernel crash messages to a Panel; fleet machines only by default.
 
 ### Speed
 
-Qwen4-35B-A3B on one Radeon RX 7900 XTX reads prompts 10 to 16% faster than on `f13f84e`: 2,151 tok/s on a 250,348-token prompt (1,947 before), first token after 503,973 tokens in 261.2 s (291.5 before). Writing is the same. [The numbers](#the-numbers) has the tables; [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) has the method.
+The engine of `780bccb` gives the same answers and the same speed as `d85535a`: checked December 19, 2026 on the same card and model file, 62 of 62 test answers identical, reading and writing speed within 1%. [The numbers](#the-numbers) has the tables of `d85535a`; [Benchmarks](https://github.com/W61k3r/LexiSuite-Releases/wiki/Benchmarks) has the method.
 
 ### Tested
 
-446 changes since `f13f84e`. 3,075,060 lines of Rust in 761 crates. 25,915 tests passed on this version, none failed:
+380 changes since `d85535a`. 3,142,138 lines of Rust in 769 crates. 26,503 tests passed on this version, none failed:
 
 | Workspace | Passed | Failed |
 |---|---|---|
-| LexiEngine | 9,688 | 0 |
-| Panel | 7,205 | 0 |
-| LexiOS with LexiKernel | 9,022 | 0 |
+| LexiEngine | 9,795 | 0 |
+| Panel | 7,682 | 0 |
+| LexiOS with LexiKernel | 9,026 | 0 |
 
 The image passed all nine boot checks, Secure Boot included.
 
 ### Download
 
-- `LexiSuite-d85535a-secureboot-dev.img.xz`, 1,024 MiB, SHA-256 `172830ecaf22fbffbd5831403384f5569997dabbabfd132633decbd0dc90625d`.
-- `LexiSuite-d85535a-developer.img.xz` (LexiSuite Developer), 1,369 MiB, SHA-256 `b68cfa3e7f014eef4ee5c190ee575e1a848361a10a65109d93b4d8f0365ca367`.
-- `LexiSuite-d85535a-qwen4-developer.img.xz` (LexiSuite Developer with Qwen4-35B-A3B in its model folder), 36.3 GB, 44.6 GB when written (a 64 GB stick or larger), SHA-256 `6c35fe7e0c8b21ea4d94ad13ef4289ade02d30e7a9809ff6774204d693468776`.
-- The first two are on the [download page](https://lexipanel.com/download/); all three are on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite), and the Qwen4 one is also in its own repository, [Qwen4-35B-A3B-LexiSuite-AIO-Image](https://huggingface.co/Wa1k3r/Qwen4-35B-A3B-LexiSuite-AIO-Image).
-- Secure Boot: the images are signed with the same development certificate as the earlier testing images, so a PC that started one of those with Secure Boot on starts this one as it is.
+- `LexiSuite-780bccb-developer.img.xz`, 1,423 MiB, SHA-256 `f54b4d8b1f971f310b98515799b8b9312eafec6a506fbd1f11b06207f3d3c719`. It is on the [download page](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite).
+- All-in-one images, with a model already in their model folder, carry T30 (`d85535a`), each in its own repository: [Qwen4-35B-A3B](https://huggingface.co/Wa1k3r/Qwen4-35B-A3B-LexiSuite-AIO-Image), [MedGemma 2 26B-A4B](https://huggingface.co/Wa1k3r/MedGemma-2-26B-A4B-it-LexiSuite-AIO-Image), [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image), [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-LexiSuite-AIO-Image) and [Qwythos 9B](https://huggingface.co/Wa1k3r/Qwythos-9B-LexiSuite-AIO-Image).
+- Secure Boot: the image is signed with the same development certificate as the earlier testing images, so a PC that started one of those with Secure Boot on starts this one as it is.
 
 ## Models
 
@@ -497,10 +522,11 @@ Write the image to a stick ([lexipanel.com/download](https://lexipanel.com/downl
 install LexiOS to an internal disk ([Install to disk](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-To-Disk); in the image since `45f8ce5`, 11/29/2026; tested in a virtual machine only).
 Or install the Panel and engine on a computer that keeps its own operating system, from the stick's `LEXISUITE` volume:
 
-| System | On image `d85535a` | Guide |
+| System | On image `780bccb` | Guide |
 |---|---|---|
 | Linux (x86_64, systemd) | `linux/lexisuite-install` (install for one user or all users, run from the stick, upgrade, roll back, uninstall, check) and the stick writer `linux/lexisuite-flash` | [Install on Linux](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Linux) |
 | Windows 10 / 11 (x64) | `windows/LexiSuite-Setup.exe`, the stick writer `windows/lexisuite-flash.exe`, and the Panel and engine in `suite/windows-x86_64/` | [Install on Windows](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-On-Windows) |
+| LexiAgent alone, on another Linux machine (64-bit ARM or Intel/AMD) | `agent/linux-arm64/` or `agent/linux-x86_64/`: `lexi-agent` and `install.sh` (install for one account or all, uninstall) | [LexiAgent](https://github.com/W61k3r/LexiSuite-Releases/wiki/LexiAgent#on-other-linux-machines) |
 
 ### Source
 
@@ -570,9 +596,9 @@ The ethos: **refuse what cannot be proven safe, and prove the refusals.** Every 
 closed, and the test suite spends as much effort on what must be refused as on what must work.
 
 **By the numbers (this source):**
-- 481 of 597 crate roots forbid `unsafe` outright and 29 more deny it; `unsafe` is confined to 255 of 5,899 Rust files
+- 721 of 849 crate roots forbid `unsafe` outright and 30 more deny it; `unsafe` is confined to 256 of 7,512 Rust files
   (drivers, the kernel's hardware paths, the VM host's system-call wrapper and FFI boundaries).
-- 29,531 test functions (version `d85535a`), of which about 6,500 are named for refusal, rejection, tamper, bounds, forgery or invalid-input cases.
+- 29,875 test functions (version `780bccb`), of which about 6,500 are named for refusal, rejection, tamper, bounds, forgery or invalid-input cases.
 
 **Cryptography that does not rest on one problem** (version `990f5c8` and later)
 - Our own Rust implementations of ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), LMS with HSS (SP 800-208), SHA-3 and Shamir secret sharing, every parameter set checked against the official test files and an independent implementation.
@@ -586,6 +612,8 @@ closed, and the test suite spends as much effort on what must be refused as on w
 - One gate decides every tool call; a project's settings can only narrow the person's rules; approvals are typed by a person.
 - Commands run in a kernel-enforced Linux sandbox (macOS confinement as well) that reaches the network only through a proxy and dies with the session.
 - Secrets are removed before the model sees them; text that tools return is contained as data; every action lands in an append-only chained record a reader can verify; a red-team corpus runs against the assembled session parts.
+- An engine on another machine is trusted only by its certificate pin, over TLS 1.3 with hybrid post-quantum key exchange; the engine's key is read from a file only its owner can read and travels only inside that link.
+- GPIO, I2C, SPI, serial and PWM are reached only as the person's own allow-list names; every output change is asked of the person and recorded.
 
 **Boot and kernel**
 - Secure Boot chain signed with the LexiSuite development certificate; tampered kernels and rollback files are
@@ -612,7 +640,7 @@ closed, and the test suite spends as much effort on what must be refused as on w
 - Failed requests are logged, so a debug kit records GUI failures; debug kits never collect credentials.
 
 **Engine**
-- The inference server refuses non-loopback cleartext listeners and points remote users to a TLS front end.
+- The inference server listens on loopback by default. On a network address it serves TLS 1.3, with a certificate you give or one it makes and pins itself (`--tls-auto`), or plain HTTP with an API key on every route, and its start log says which.
 
 **Updates and builds**
 - Updates use Ed25519-signed manifests with bounded inputs and rollback state.
@@ -644,7 +672,7 @@ usage checks: commercial users are trusted to buy what they use. See
 Copyright (c) 2026 LexiPanel.
 
 Third-party components keep their own licenses and are credited in [Third-party credits](https://github.com/W61k3r/LexiSuite-Releases/wiki/Third-Party-Credits) and, inside every image, under
-`/usr/share/licenses`. Linux 7.4-rc6, included in the newest LexiOS image (tag `v7.4-rc6`, unmodified), is licensed under GPL-2.0; its corresponding source is
+`/usr/share/licenses`. Linux 7.4-rc7, included in the newest LexiOS image (tag `v7.4-rc7`, unmodified), is licensed under GPL-2.0; its corresponding source is
 provided on request to `source@lexipanel.com`.
 
 <div align="center">
