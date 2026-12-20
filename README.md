@@ -491,7 +491,7 @@ The image passed all nine boot checks, Secure Boot included.
 ### Download
 
 - `LexiSuite-780bccb-developer.img.xz`, 1,423 MiB, SHA-256 `f54b4d8b1f971f310b98515799b8b9312eafec6a506fbd1f11b06207f3d3c719`. It is on the [download page](https://lexipanel.com/download/) and on [Hugging Face](https://huggingface.co/Wa1k3r/LexiSuite).
-- All-in-one images, with a model already in their model folder, carry T30 (`d85535a`), each in its own repository: [Qwen4-35B-A3B](https://huggingface.co/Wa1k3r/Qwen4-35B-A3B-LexiSuite-AIO-Image), [MedGemma 2 26B-A4B](https://huggingface.co/Wa1k3r/MedGemma-2-26B-A4B-it-LexiSuite-AIO-Image), [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image), [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-LexiSuite-AIO-Image) and [Qwythos 9B](https://huggingface.co/Wa1k3r/Qwythos-9B-LexiSuite-AIO-Image).
+- All-in-one images, with a model already in their model folder, are each in their own repository. [Qwen4-35B-A3B](https://huggingface.co/Wa1k3r/Qwen4-35B-A3B-LexiSuite-AIO-Image) carries T31 (`780bccb`); these carry T30 (`d85535a`): [MedGemma 2 26B-A4B](https://huggingface.co/Wa1k3r/MedGemma-2-26B-A4B-it-LexiSuite-AIO-Image), [MedGemma 2 E4B](https://huggingface.co/Wa1k3r/medgemma-2-E4B-it-LexiSuite-AIO-Image), [Inkling-2-Mini](https://huggingface.co/Wa1k3r/Inkling-2-Mini-LexiSuite-AIO-Image) and [Qwythos 9B](https://huggingface.co/Wa1k3r/Qwythos-9B-LexiSuite-AIO-Image).
 - Secure Boot: the image is signed with the same development certificate as the earlier testing images, so a PC that started one of those with Secure Boot on starts this one as it is.
 
 ## Models
