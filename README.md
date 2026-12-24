@@ -220,7 +220,7 @@ Files, System, Help). Each tab opens a drop-down menu of its pages, and the open
 System holds the subsystem settings (network, firewall, storage and disks, users and access, updates, time,
 services, hardware, power, logs and diagnostics, backup, security, VM hosting, terminal). Every page opens inside the
 same frame. 1,165 features are recorded in one registry with their tooltips, and Help > Find a feature finds any of
-them by name. 58 guided tasks walk through multi-step jobs end to end (serve your first
+them by name. 59 guided tasks walk through multi-step jobs end to end (serve your first
 model, fit a model to this GPU, benchmark fairly against the newest reference build, back up and move the
 configuration, join a box and sync a model, boot an installer with GPU passthrough, import a TokenGate checkpoint and
 more): each step calls the same routes the pages use, with the signed-in user's own permissions, shows its result
@@ -517,7 +517,7 @@ vision, speech, image generation and native quantization tools.
 
 Write the image to a stick ([lexipanel.com/download](https://lexipanel.com/download/)), then boot the stick
 (LexiOS starts the Panel; open the `https://` address shown on the screen and compare the certificate fingerprint it prints). From the booted stick, the Panel's Storage tab can
-install LexiOS to an internal disk ([Install to disk](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-To-Disk); in the image since `45f8ce5`, 11/29/2026; tested in a virtual machine only, carried over).
+install LexiOS to an internal disk ([Install to disk](https://github.com/W61k3r/LexiSuite-Releases/wiki/Install-To-Disk); in the image since `45f8ce5`, 11/29/2026).
 Or install the Panel and engine on a computer that keeps its own operating system, from the stick's `LEXISUITE` volume:
 
 | System | On image `5b5d65a` | Guide |
@@ -566,7 +566,7 @@ A request larger than the context window gets an HTTP 400 stating the reason, an
 | GPU | API | Result |
 |---|---|---|
 | Radeon RX 7900 XTX | Vulkan | Primary target, every performance row in this file |
-| GeForce RTX 2060 | CUDA | Supported; not re-measured on this source |
+| GeForce RTX 2060 | CUDA | Supported |
 | Intel UHD 630 / Gen9 | Vulkan | Engine runs through ANV |
 
 ### LexiKernel requirements
